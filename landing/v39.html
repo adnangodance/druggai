@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<!-- druggai landing v39 · Status Grid · Lineup: NAV › H11 › S15 › S41 › S02 › S07 › S12 › S25 › S43 › S44 › S35 › S46 -->
+<!-- CONFIRM: third-party names (PrimeRx, McKesson, KeySource): usage permission not confirmed. Plain text only, no logos. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>druggai: A live view of every prescription in your run (v39 Status Grid)</title>
+<meta name="description" content="druggai is a desktop app beside PrimeRx that checks each prescription for better-paying NDCs, rebillable rejects and audit risk, shows where every Rx stands, and writes only what a pharmacist approves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* dg-kit:start ============================================================ */
+.dg{--dg-font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--dg-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+ --dg-bg:#FFFFFF;--dg-sub:#FAFAFA;--dg-sub2:#F4F4F5;--dg-line:#E5E5E7;--dg-line2:#D4D4D8;
+ --dg-ink:#0A0A0B;--dg-ink2:#3F3F46;--dg-mut:#52525B;--dg-faint:#8E8E93;
+ --dg-green:#067647;--dg-green-bg:#ECFDF3;--dg-green-line:#ABEFC6;
+ --dg-amber:#B54708;--dg-amber-bg:#FFFAEB;--dg-amber-line:#FEDF89;
+ --dg-red:#D92D20;--dg-red-bg:#FEF3F2;--dg-red-line:#FECDCA;
+ --dg-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16);
+ font:400 13px/1.45 var(--dg-font);color:var(--dg-ink);text-align:left;letter-spacing:0;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.dg-dark{--dg-bg:#141518;--dg-sub:#18191D;--dg-sub2:#212227;--dg-line:#2A2C31;--dg-line2:#3A3C43;
+ --dg-ink:#F1F2F4;--dg-ink2:#C9CBD1;--dg-mut:#A1A4AC;--dg-faint:#80838C;
+ --dg-green:#4ADE80;--dg-green-bg:rgba(74,222,128,.10);--dg-green-line:rgba(74,222,128,.30);
+ --dg-amber:#F5B544;--dg-amber-bg:rgba(245,181,68,.10);--dg-amber-line:rgba(245,181,68,.32);
+ --dg-red:#FF7A6E;--dg-red-bg:rgba(255,122,110,.10);--dg-red-line:rgba(255,122,110,.32);
+ --dg-shadow:0 0 0 1px rgba(255,255,255,.03),0 24px 56px -20px rgba(0,0,0,.7)}
+.dg *,.dg *::before,.dg *::after{box-sizing:border-box}
+.dg p,.dg h1,.dg h2,.dg h3,.dg ul,.dg ol,.dg dl,.dg dd,.dg figure{margin:0}
+.dg ul,.dg ol{padding:0;list-style:none}
+.dg .n{font-family:var(--dg-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dg .g{color:var(--dg-green)}.dg .a{color:var(--dg-amber)}.dg .r{color:var(--dg-red)}.dg .m{color:var(--dg-mut)}.dg .f{color:var(--dg-faint)}
+.dg .sp{flex:1 1 auto}
+.dg-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.dg-ring{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;border-right-color:transparent}
+/* window */
+.dg-win{background:var(--dg-bg);border:1px solid var(--dg-line2);border-radius:4px;overflow:hidden;box-shadow:var(--dg-shadow)}
+.dg-tbar{display:flex;align-items:center;gap:12px;height:34px;padding-left:12px;background:var(--dg-sub);border-bottom:1px solid var(--dg-line);font-size:11.5px;color:var(--dg-mut);white-space:nowrap}
+.dg-tbar .app{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--dg-ink)}
+.dg-tbar .app::before{content:"";width:9px;height:9px;border-radius:1px;background:var(--dg-ink)}
+.dg-ind{display:inline-flex;align-items:center;gap:6px}
+.dg-tbtn{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border:1px solid var(--dg-line2);border-radius:3px;background:var(--dg-bg);color:var(--dg-ink2);font-weight:500}
+.dg-tbar>.dg-tbtn:last-child{margin-right:10px}
+.dg-wc{display:flex;margin-left:2px}.dg-wc i{display:grid;place-items:center;width:40px;height:33px}
+.dg-wc svg{width:10px;height:10px;fill:none;stroke:var(--dg-mut);stroke-width:1}
+.dg-body{display:grid;grid-template-columns:44px minmax(0,1fr)}
+.dg-body.asst{grid-template-columns:44px minmax(0,1fr) 288px}
+.dg-rail{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;background:var(--dg-sub);border-right:1px solid var(--dg-line)}
+.dg-rail span{position:relative;display:grid;place-items:center;width:30px;height:26px;border-radius:3px;font:500 10.5px var(--dg-mono);color:var(--dg-faint)}
+.dg-rail span.on{color:var(--dg-ink);background:var(--dg-bg);box-shadow:0 0 0 1px var(--dg-line)}
+.dg-rail span.on::before{content:"";position:absolute;left:-7px;top:6px;bottom:6px;width:2px;background:var(--dg-red)}
+.dg-main{min-width:0;display:flex;flex-direction:column}
+/* page header */
+.dg-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:16px 20px 14px}
+.dg-kick{margin-bottom:6px;font:500 10.5px/1 var(--dg-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dg-faint)}
+.dg-title{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.dg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.dg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--dg-line2);border-radius:3px;background:var(--dg-bg);color:var(--dg-ink);font:500 12px/1 var(--dg-font);white-space:nowrap}
+.dg-btn.pri{background:var(--dg-ink);border-color:var(--dg-ink);color:var(--dg-bg)}
+.dg-btn.ghost{border-color:transparent;background:transparent;color:var(--dg-mut)}
+.dg-btn.dan{background:var(--dg-red);border-color:var(--dg-red);color:#fff}
+.dg-btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.dg-btn.ring{box-shadow:0 0 0 2px var(--dg-bg),0 0 0 4px var(--dg-red)}
+.dg-btn[disabled],.dg-btn.off{opacity:.45}
+/* flow steps */
+.dg-flow{display:flex;align-items:center;margin:0 20px;padding:9px 0;border-top:1px solid var(--dg-line);font-size:11.5px;color:var(--dg-faint);white-space:nowrap;overflow:hidden}
+.dg-flow span{display:inline-flex;align-items:center;gap:6px}
+.dg-flow span+span::before{content:"";width:20px;height:1px;margin:0 9px;background:var(--dg-line2)}
+.dg-flow i{display:grid;place-items:center;width:16px;height:16px;border:1px solid var(--dg-line2);border-radius:50%;font:600 9.5px/1 var(--dg-mono);font-style:normal}
+.dg-flow .done{color:var(--dg-mut)}.dg-flow .done i{background:var(--dg-ink);border-color:var(--dg-ink);color:var(--dg-bg)}
+.dg-flow .now{color:var(--dg-ink);font-weight:600}.dg-flow .now i{border-color:var(--dg-ink);color:var(--dg-ink)}
+/* tabs + search */
+.dg-tabs{display:flex;align-items:center;gap:22px;height:40px;padding:0 20px;border-bottom:1px solid var(--dg-line);font-size:12.5px;color:var(--dg-mut);white-space:nowrap}
+.dg-tab{position:relative;display:inline-flex;align-items:center;gap:6px;height:100%}
+.dg-tab.on{color:var(--dg-ink);font-weight:600}
+.dg-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--dg-ink)}
+.dg-tab em{padding:1px 5px;border-radius:2px;background:var(--dg-sub2);font:500 10.5px/1.4 var(--dg-mono);font-style:normal;color:var(--dg-mut)}
+.dg-tab em.r{background:var(--dg-red);color:#fff}
+.dg-search{display:inline-flex;align-items:center;gap:8px;min-width:210px;height:26px;padding:0 6px 0 9px;border:1px solid var(--dg-line);border-radius:3px;background:var(--dg-bg);font-size:12px;color:var(--dg-faint)}
+.dg-search svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}
+.dg-kbd{display:inline-flex;align-items:center;height:18px;padding:0 5px;border:1px solid var(--dg-line2);border-bottom-width:2px;border-radius:3px;background:var(--dg-bg);font:500 10.5px/1 var(--dg-mono);color:var(--dg-mut)}
+/* summary strip */
+.dg-sum{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 20px;border-bottom:1px solid var(--dg-line);background:var(--dg-sub);font-size:12px;color:var(--dg-mut);white-space:nowrap}
+.dg-sum b{margin-right:3px;font:600 12.5px var(--dg-mono);color:var(--dg-ink)}
+.dg-sum .g b{color:var(--dg-green)}.dg-sum .r b{color:var(--dg-red)}.dg-sum .a b{color:var(--dg-amber)}
+.dg-sep{display:inline-block;width:1px;height:14px;background:var(--dg-line2)}
+.dg-money{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--dg-green-line);border-radius:3px;background:var(--dg-green-bg);color:var(--dg-green);font:600 12px/1 var(--dg-font);white-space:nowrap}
+.dg-money .n{font-weight:600}
+/* status: dot + word */
+.dg-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--dg-ink2);white-space:nowrap}
+.dg-st .dg-dot{color:var(--dg-faint)}
+.dg-st.wait,.dg-st.wait .dg-dot{color:var(--dg-amber)}
+.dg-st.bad,.dg-st.bad .dg-dot{color:var(--dg-red)}
+.dg-st.ok .dg-dot{color:var(--dg-ink)}
+.dg-st.mute{color:var(--dg-faint)}
+.dg-chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--dg-line);border-radius:2px;background:var(--dg-bg);font:500 10.5px/1 var(--dg-mono);color:var(--dg-mut);white-space:nowrap}
+.dg-sample{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 7px;border:1px solid var(--dg-line2);border-radius:2px;background:var(--dg-bg);font:500 10.5px/1 var(--dg-font);color:var(--dg-mut);white-space:nowrap}
+.dg-sample::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dg-faint)}
+/* list area */
+.dg-pane{padding:14px 20px 18px;background:var(--dg-bg)}
+/* swap card */
+.dg-card{border:1px solid var(--dg-line);border-radius:3px;background:var(--dg-bg)}
+.dg-card+.dg-card{margin-top:10px}
+.dg-ch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:9px 14px;border-bottom:1px solid var(--dg-line);font-size:12px;color:var(--dg-mut);white-space:nowrap}
+.dg-ch .rx{font:600 12.5px var(--dg-mono);color:var(--dg-ink)}
+.dg-ch .pt{font-weight:500;color:var(--dg-ink2)}
+.dg-idx{font:500 10.5px var(--dg-mono);color:var(--dg-faint)}
+.dg-cb{display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border:1px solid var(--dg-line2);border-radius:2px;background:var(--dg-bg)}
+.dg-cb.on{background:var(--dg-ink);border-color:var(--dg-ink)}
+.dg-cb.on::after{content:"";width:7px;height:4px;margin-top:-2px;border-left:1.5px solid var(--dg-bg);border-bottom:1.5px solid var(--dg-bg);transform:rotate(-45deg)}
+.dg-cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr)}
+.dg-col{min-width:0;padding:12px 14px 14px}
+.dg-col+.dg-col{border-left:1px solid var(--dg-line)}
+.dg-col.sug{background:var(--dg-sub)}
+.dg-lbl{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;font:500 10.5px/1.3 var(--dg-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dg-faint)}
+.dg-drug{margin-bottom:7px;font-size:13px;font-weight:600}
+.dg-ids{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin-bottom:10px;font-size:11.5px;color:var(--dg-mut)}
+.dg-ids dd{overflow:hidden;font-family:var(--dg-mono);color:var(--dg-ink2);text-overflow:ellipsis;white-space:nowrap}
+.dg-kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding-top:9px;border-top:1px solid var(--dg-line);font-size:12px}
+.dg-kv dt{color:var(--dg-mut)}
+.dg-kv dd{font-family:var(--dg-mono);text-align:right;color:var(--dg-ink);white-space:nowrap}
+.dg-kv dd small{margin-left:5px;font:400 11px var(--dg-font);color:var(--dg-faint)}
+.dg-kv .tot{font-weight:600}
+.dg-verdict{margin-bottom:8px;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.dg-why{margin:9px 0 11px !important;font-size:11.5px;line-height:1.45;color:var(--dg-mut)}
+.dg-est{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px;padding-top:9px;border-top:1px solid var(--dg-line);font-size:11.5px;color:var(--dg-mut)}
+.dg-est b{font:600 18px/1 var(--dg-mono);letter-spacing:-.02em}
+.dg-cands{border-top:1px solid var(--dg-line);background:var(--dg-sub)}
+.dg-cands-h{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:11.5px;color:var(--dg-mut)}
+.dg-seg{display:inline-flex;border:1px solid var(--dg-line2);border-radius:3px;overflow:hidden}
+.dg-seg span{padding:2px 8px;font-size:11px}.dg-seg span.on{background:var(--dg-ink);color:var(--dg-bg)}
+/* compact rows */
+.dg-list{border:1px solid var(--dg-line);border-radius:3px;background:var(--dg-bg);overflow:hidden}
+.dg-li{display:grid;grid-template-columns:62px minmax(150px,1.3fr) minmax(200px,1.6fr) 76px 156px 104px;align-items:center;gap:12px;height:42px;padding:0 14px;border-top:1px solid var(--dg-line);font-size:12px;white-space:nowrap}
+.dg-li:first-child{border-top:0}
+.dg-li.hd{height:30px;background:var(--dg-sub);font:500 10.5px var(--dg-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dg-faint)}
+.dg-li .rx{font:500 12px var(--dg-mono)}
+.dg-li .dr{overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.dg-li .ndc{overflow:hidden;text-overflow:ellipsis;font:12px var(--dg-mono);color:var(--dg-mut)}
+.dg-li .ndc b{font-weight:500;color:var(--dg-ink)}
+.dg-li .net{font:600 12px var(--dg-mono);text-align:right}
+.dg-li .act{justify-self:end}
+.dg-li.sel{background:var(--dg-sub)}
+.dg-li.dim{color:var(--dg-faint)}
+/* run strip */
+.dg-run{display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--dg-line);background:var(--dg-bg);font-size:12px;white-space:nowrap}
+.dg-run .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.dg-run>*{flex:none}.dg-run>.lbl,.dg-run>.dg-bar{flex:0 1 auto}.dg-run>.dg-bar{flex:1 1 120px}
+.dg-bar{flex:1 1 120px;min-width:80px;height:4px;border-radius:2px;background:var(--dg-sub2);overflow:hidden}
+.dg-bar i{display:block;height:100%;background:var(--dg-ink)}
+.dg-stop{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px;border-radius:3px;background:var(--dg-red);color:#fff;font:600 11.5px/1 var(--dg-font);white-space:nowrap}
+.dg-stop::before{content:"";width:7px;height:7px;border-radius:1px;background:#fff}
+.dg-stop .n{font-weight:500;opacity:.85}
+.dg-runbar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--dg-line);background:var(--dg-sub);font-size:12px;color:var(--dg-mut)}
+/* gate */
+.dg-scrim{display:grid;place-items:center;padding:36px 24px;background:rgba(10,10,11,.38)}
+.dg-dark .dg-scrim,.dg-scrim.dk{background:rgba(0,0,0,.55)}
+.dg-gate{width:440px;max-width:100%;border:1px solid var(--dg-line2);border-radius:4px;background:var(--dg-bg);box-shadow:var(--dg-shadow);overflow:hidden}
+.dg-gate-h{padding:16px 18px 14px}
+.dg-gate .eb{display:flex;align-items:center;gap:7px;font:600 10.5px/1 var(--dg-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dg-red)}
+.dg-gate .tt{margin:8px 0 5px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.dg-gate-h p{font-size:12px;color:var(--dg-mut)}
+.dg-gate dl{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:1px solid var(--dg-line)}
+.dg-gate dt,.dg-gate dd{padding:8px 18px;border-bottom:1px solid var(--dg-line);font-size:12px}
+.dg-gate dt{padding-right:0;color:var(--dg-mut)}
+.dg-gate dd{font-weight:500}
+.dg-gate .old{color:var(--dg-faint);text-decoration:line-through}
+.dg-gate-f{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:12px 18px;background:var(--dg-sub)}
+.dg-gate-f .hint{margin-right:auto;font-size:11px;color:var(--dg-faint)}
+/* tables */
+.dg-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.dg-tbl th{padding:8px 12px;border-bottom:1px solid var(--dg-line);background:var(--dg-sub);font:500 10.5px var(--dg-mono);letter-spacing:.05em;text-transform:uppercase;text-align:left;color:var(--dg-faint);white-space:nowrap}
+.dg-tbl td{padding:10px 12px;border-bottom:1px solid var(--dg-line);vertical-align:top}
+.dg-tbl tr:last-child td{border-bottom:0}
+.dg-tbl .rt{text-align:right}
+.dg-tbl td.n,.dg-tbl td .n{white-space:nowrap}
+.dg-code{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border-radius:2px;background:var(--dg-sub2);font:600 11px/1 var(--dg-mono);color:var(--dg-ink)}
+.dg-subt{display:block;margin-top:2px;font-size:11.5px;color:var(--dg-mut)}
+/* aberrant */
+.dg-risk{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--dg-line);font-size:12px;color:var(--dg-mut)}
+.dg-risk b{font-size:15px;font-weight:600;color:var(--dg-amber)}
+.dg-pbm{display:grid;grid-template-columns:96px 44px minmax(160px,1fr) 74px 88px;align-items:center;gap:14px;padding:11px 20px;border-bottom:1px solid var(--dg-line);font-size:12px;white-space:nowrap}
+.dg-pbm.hd{padding-top:8px;padding-bottom:8px;background:var(--dg-sub);font:500 10.5px var(--dg-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dg-faint)}
+.dg-pbm .nm{font-weight:600}
+.dg-gauge{position:relative;display:block;height:6px;border-radius:3px;background:var(--dg-sub2)}
+.dg-gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--dg-ink2)}
+.dg-gauge.a i{background:var(--dg-amber)}.dg-gauge.r i{background:var(--dg-red)}
+.dg-gauge b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--dg-ink)}
+.dg-gauge-l{display:flex;justify-content:space-between;margin-top:5px;font:10.5px var(--dg-mono);color:var(--dg-faint)}
+/* ledger */
+.dg-led li{display:grid;grid-template-columns:64px 168px minmax(0,1fr);gap:12px;padding:8px 14px;border-bottom:1px solid var(--dg-line);font-size:12px}
+.dg-led li:last-child{border-bottom:0}
+.dg-led time{font-family:var(--dg-mono);color:var(--dg-faint)}
+.dg-led .what{font-weight:500}
+.dg-led .det{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--dg-mono);color:var(--dg-mut)}
+/* assistant */
+.dg-asst{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--dg-line);background:var(--dg-bg);font-size:12px}
+.dg-asst-h{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-bottom:1px solid var(--dg-line);font-weight:600}
+.dg-asst-s{padding:9px 14px;border-bottom:1px solid var(--dg-line);background:var(--dg-sub);color:var(--dg-mut)}
+.dg-asst-s b{display:block;margin-bottom:3px;font:500 10.5px var(--dg-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dg-faint)}
+.dg-msgs{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.dg-msg{max-width:90%;padding:8px 10px;border-radius:3px;line-height:1.45}
+.dg-msg.me{align-self:flex-end;background:var(--dg-ink);color:var(--dg-bg)}
+.dg-msg.ai{align-self:flex-start;background:var(--dg-sub2);color:var(--dg-ink)}
+.dg-note{margin:0 14px 12px;padding:8px 10px;border:1px dashed var(--dg-line2);border-radius:3px;font-size:11.5px;color:var(--dg-mut)}
+.dg-input{display:flex;align-items:center;gap:8px;height:32px;margin:auto 14px 12px;padding:0 10px;border:1px solid var(--dg-line2);border-radius:3px;color:var(--dg-faint)}
+/* companion HUD */
+.dg-hud{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 6px 0 12px;border-radius:4px;background:#0A0A0B;color:#F4F4F5;font:500 12px/1 var(--dg-font);box-shadow:0 12px 28px -10px rgba(0,0,0,.45);white-space:nowrap}
+.dg-hud .app{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.dg-hud .app::before{content:"";width:8px;height:8px;border-radius:1px;background:#F4F4F5}
+.dg-hud .dg-bar{flex:none;width:72px;background:#2A2B30}.dg-hud .dg-bar i{background:#F4F4F5}
+.dg-hud .dg-stop{height:22px}
+/* generic PMS stand-in for PrimeRx (illustration only, no branding) */
+.dg-pms{background:#E9ECEF;border:1px solid #C3C8CF;font:11.5px/1.35 Tahoma,"Segoe UI",system-ui,sans-serif;color:#1F2328;overflow:hidden}
+.dg-pms-t{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#33475B;color:#fff;font-weight:600;font-size:11.5px}
+.dg-pms-t .tag{margin-left:auto;font-weight:400;opacity:.75}
+.dg-pms-m{display:flex;gap:14px;padding:5px 10px;border-bottom:1px solid #C3C8CF;background:#DCE1E6;font-size:11px;color:#39424D}
+.dg-pms-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:12px 10px}
+.dg-pms-f label{display:block;margin-bottom:2px;font-size:10px;color:#56606B}
+.dg-pms-f .v{height:22px;padding:3px 6px;border:1px solid #B3BAC3;background:#fff;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.dg-pms-f .hl .v{outline:2px solid #2563EB;outline-offset:-1px}
+.dg-pms-g{margin:0 10px 12px;border:1px solid #B3BAC3;background:#fff}
+.dg-pms-g div{display:grid;grid-template-columns:70px 1.4fr 1fr 60px;gap:8px;padding:4px 8px;border-top:1px solid #E1E5EA;font-size:11px;white-space:nowrap;overflow:hidden}
+.dg-pms-g div:first-child{border-top:0;background:#EEF1F4;color:#56606B}
+.dg-pms-g div.sel{background:#DCE8FB}
+/* desk composition (PMS left, druggai snapped right 45%) */
+.dg-desk{display:grid;grid-template-columns:55fr 45fr;gap:0;border:1px solid var(--dg-line2);border-radius:4px;overflow:hidden;background:#D9DDE2;box-shadow:var(--dg-shadow)}
+.dg-desk>.dg-pms{border:0;border-right:1px solid #B9BFC7}
+.dg-desk>.dg-win{border:0;border-radius:0;box-shadow:none}
+.dg-taskbar{grid-column:1/-1;display:flex;justify-content:center;gap:8px;padding:6px;background:#F1F3F5;border-top:1px solid #C9CED4}
+.dg-taskbar i{width:18px;height:18px;border-radius:3px;background:#C9CED4}.dg-taskbar i.on{background:#0A0A0B}
+/* keycaps */
+.dg-keys{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--dg-font);color:var(--dg-mut)}
+.dg-key{display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 9px;border:1px solid var(--dg-line2);border-bottom-width:3px;border-radius:4px;background:var(--dg-bg);font:600 12px/1 var(--dg-font);color:var(--dg-ink)}
+/* responsive helper */
+.dg-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dg-scroll>.dg-win,.dg-scroll>.dg-desk{min-width:780px}
+.dg-scroll>.dg-list{min-width:720px}
+@media (prefers-reduced-motion:no-preference){.dg-ring{animation:dg-spin .9s linear infinite}@keyframes dg-spin{to{transform:rotate(360deg)}}}
+/* dg-kit:end ============================================================== */
+
+/* ---- v39 page ---- */
+:root{--bg:#FAFAFA;--card:#FFFFFF;--ink:#18181B;--ink2:#3F3F46;--text:#52525B;--grey:#71717A;--line:#E4E4E7;--line2:#D4D4D8;--accent:#18181B;--r:4px;
+ --font:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,"SF Mono",Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ic{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:600}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1264px;margin:0 auto;padding:0 32px}
+.sec{padding:136px 0;scroll-margin-top:64px}
+.sec>.wrap{position:relative}
+.sec>.wrap::before{content:"";position:absolute;left:32px;right:32px;top:-136px;height:1px;background:var(--line)}
+#dry-run{padding-top:104px}
+#dry-run>.wrap::before{display:none}
+.eyebrow{margin-bottom:20px;font:500 13px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--grey)}
+h1{font:600 68px/1.04 var(--font);letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h2{font:600 44px/1.08 var(--font);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+h2 .mute{color:var(--grey)}
+h3{font:600 19px/1.35 var(--font);letter-spacing:-.01em;color:var(--ink)}
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end;margin-bottom:56px}
+.sh h2{max-width:20ch}
+.sh .sub{max-width:52ch;font-size:17px;line-height:1.6;color:var(--text)}
+.cap{margin-top:16px;font-size:14px;color:var(--grey)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border:1px solid transparent;border-radius:var(--r);font:500 16px/1 var(--font);white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn .ic{width:18px;height:18px}
+.btn-pri{background:var(--accent);color:#fff}
+.btn-pri:hover{background:#000}
+.btn-sec{background:var(--card);border-color:var(--line2);color:var(--ink)}
+.btn-sec:hover{border-color:var(--ink2)}
+.btn-sm{height:44px;padding:0 18px;font-size:15px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.86);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:40px;height:64px}
+.logo{display:inline-flex;align-items:center;gap:9px;font:600 20px/1 var(--font);letter-spacing:-.03em;color:var(--ink)}
+.logo svg{width:15px;height:15px}
+.nav-links{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--text)}
+.nav-links a:hover{color:var(--ink)}
+.nav-end{display:flex;align-items:center;gap:20px;margin-left:auto}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer}
+.menu-panel{display:none}
+
+/* hero + status grid */
+.hero{padding:96px 0 104px;text-align:center}
+.hero h1{max-width:16ch;margin:0 auto}
+.hero .lede{max-width:56ch;margin:24px auto 0;font-size:19px;line-height:1.55;color:var(--text)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .ctas{justify-content:center}
+.hero-fig{max-width:1120px;margin:72px auto 0;text-align:left}
+.hero-fig figcaption{margin-top:16px;font-size:14px;color:var(--grey);text-align:center}
+.sg{padding:4px 24px 8px}
+.sg-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:14px 0 12px;font-size:12px}
+.sg-h .ttl{font-size:13px;font-weight:600;color:var(--dg-ink)}
+.sg-r{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;align-items:center;gap:20px;padding:9px 0;border-top:1px solid var(--dg-line)}
+.sg-t{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:4px}
+.sg-t i{display:block;aspect-ratio:1;border-radius:1px;background:var(--dg-sub2)}
+.sg-t i.L{background:var(--dg-amber)}
+.sg-t i.G{background:var(--dg-green)}
+.sg-t i.P{background:var(--dg-bg);box-shadow:inset 0 0 0 1.5px var(--dg-ink)}
+.sg-t i.A{background:var(--dg-ink)}
+.sg-t i.K{background:var(--dg-line2)}
+.sg-t i.B{background:var(--dg-red-bg);box-shadow:inset 0 0 0 1.5px var(--dg-red)}
+.sg-t i.F{background:var(--dg-red)}
+.sg-n{font-size:13px;font-weight:600;text-align:right;color:var(--dg-ink)}
+.sg-f{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0 6px;border-top:1px solid var(--dg-line);font-size:12px}
+
+/* S15 run states */
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.state{display:flex;flex-direction:column;gap:24px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.state>*{min-width:0}
+.state h3{margin-bottom:8px}
+.state p{font-size:16px;line-height:1.6;color:var(--text)}
+.state .dg-win{box-shadow:none}
+
+/* S41 legend */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.legend>div{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.legend h3{margin-bottom:6px}
+.legend .lead{margin-bottom:20px;font-size:15px;color:var(--grey)}
+.legend li{padding:16px 0;border-top:1px solid var(--line)}
+.legend li p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--text)}
+.green{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin-top:24px;padding:24px 28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.green p{font-size:16px;color:var(--text)}
+.green b{font-weight:600;color:var(--ink)}
+
+/* S02 */
+.rfw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.rfw li{padding:40px 36px}
+.rfw li+li{border-left:1px solid var(--line)}
+.rfw .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;color:var(--ink)}
+.rfw .top .num{font-size:13px;color:var(--grey)}
+.rfw h3{font-size:22px;margin-bottom:12px}
+.rfw p{font-size:16px;line-height:1.6;color:var(--text)}
+
+/* S07 annotated card */
+.card-shot{margin:0 -14px;max-width:calc(100% + 28px)}
+.card-shot .frame{min-width:900px;padding:14px}
+.mk{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:var(--r);background:var(--accent);color:#fff;font:600 12px/1 var(--font);box-shadow:0 0 0 3px var(--card)}
+.mk-host{position:relative}
+.mk-abs{position:absolute;z-index:2}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-top:48px}
+.notes li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px}
+.notes .mk{box-shadow:none;margin-top:1px}
+.notes h3{font-size:17px;margin-bottom:4px}
+.notes p{font-size:15px;line-height:1.55;color:var(--text)}
+
+/* S12 control */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.split h2{max-width:16ch}
+.split .sub{max-width:48ch;margin-top:20px;font-size:17px;color:var(--text)}
+.checks{margin-top:36px;border-top:1px solid var(--line)}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.checks .ic{margin-top:2px;color:var(--ink)}
+.checks b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.checks span{font-size:15px;line-height:1.55;color:var(--text)}
+.gate-wrap .dg-win{position:relative}
+.gate-wrap .dg-li.bg{grid-template-columns:62px minmax(0,1fr) 64px 150px}
+.gate-wrap .over{position:absolute;inset:0;padding:24px}
+
+/* S25 stop demo */
+.stop-demo [hidden]{display:none !important}
+.stop-demo .dg-btn{cursor:pointer}
+.stop-demo .dg-btn.dan{border:1px solid var(--dg-red)}
+.stop-demo .dg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stop-demo .lst{padding:14px 20px 18px}
+.stop-demo .dg-li{grid-template-columns:62px minmax(0,1fr) 140px 150px}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px}
+.hint{margin-top:24px;font-size:14px;color:var(--grey)}
+
+/* S43 HUD */
+.desk{position:relative}
+.desk .dg-pms{min-height:430px;border-radius:var(--r)}
+.desk .hud{position:absolute;right:28px;bottom:28px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.facts3 li{padding-top:20px;border-top:1px solid var(--line)}
+.facts3 h3{font-size:17px;margin-bottom:6px}
+.facts3 p{font-size:15px;line-height:1.55;color:var(--text)}
+
+/* S44 roadmap placeholders */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.road>div{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.road h3{margin-bottom:20px;font-size:17px}
+.road li{padding:16px;border:1px dashed var(--line2);border-radius:var(--r);font-size:15px;color:var(--grey)}
+.road li+li{margin-top:12px}
+.road .num{display:block;margin-bottom:4px;font-size:13px}
+
+/* S35 dry-run CTA */
+.cta-box{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center;padding:64px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.cta-box h2{max-width:16ch}
+.cta-box .sub{max-width:50ch;margin-top:20px;font-size:17px;color:var(--text)}
+.ticks{display:grid;gap:10px;margin-top:28px}
+.ticks li{display:flex;gap:12px;font-size:16px;color:var(--ink2)}
+.ticks .ic{width:20px;height:20px;margin-top:2px;color:var(--ink)}
+
+/* footer */
+.foot{padding:72px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:32px}
+.foot-top p{max-width:32ch;margin-top:16px;line-height:1.6}
+.foot h3{margin-bottom:16px;font-size:14px;font-weight:600;color:var(--ink)}
+.foot li+li{margin-top:10px}
+.foot a:hover{color:var(--ink)}
+.foot-bot{display:grid;gap:8px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
+
+@media (prefers-reduced-motion:no-preference){
+ .rv{transition:opacity .4s ease-out,transform .4s ease-out}
+ .rv.pre{opacity:0;transform:translateY(12px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
+
+@media (max-width:1100px){
+ h1{font-size:58px}
+ .sh{grid-template-columns:minmax(0,1fr);gap:20px}
+ .split,.split.rev{grid-template-columns:minmax(0,1fr);gap:48px}
+ .split.rev .txt{order:-1}
+ .cta-box{grid-template-columns:minmax(0,1fr);gap:40px;padding:48px}
+ .foot-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .foot-top>div:first-child{grid-column:1/-1}
+ .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ .nav-links,.nav-end .btn{display:none}
+ .menu-btn{display:inline-flex}
+ .menu-panel.open{display:block;border-top:1px solid var(--line);background:var(--bg)}
+ .menu-panel a{display:block;padding:14px 32px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+ .menu-panel .btn{display:flex;margin:16px 32px 20px}
+ .sec{padding:96px 0}
+ .sec>.wrap::before{top:-96px}
+ #dry-run{padding-top:72px}
+ .hero{padding:72px 0 96px}
+ h2{font-size:36px}
+ .states,.legend,.road,.facts3{grid-template-columns:minmax(0,1fr)}
+ .rfw{grid-template-columns:minmax(0,1fr)}
+ .rfw li+li{border-left:0;border-top:1px solid var(--line)}
+ .rfw .top{margin-bottom:24px}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 20px}
+ .sec>.wrap::before{left:20px;right:20px;top:-72px}
+ #dry-run{padding-top:56px}
+ .menu-panel a{padding:14px 20px}
+ .menu-panel .btn{margin:16px 20px 20px}
+ .sec{padding:72px 0}
+ .hero{padding:56px 0 72px}
+ h1{font-size:40px;line-height:1.06}
+ h2{font-size:30px}
+ .hero .lede{font-size:17px}
+ .sh{margin-bottom:40px}
+ .ctas .btn{width:100%}
+ .hero-fig{margin-top:48px}
+ .hero-mock .dg-tbar .wal,.hero-mock .dg-wc,.hero-mock .dg-run .n,.hero-mock .dg-run .dg-bar{display:none}
+ .sg{padding:4px 16px 8px}
+ .sg-r{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:10px 0}
+ .sg-t{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+ .state{padding:20px}
+ .state .dg-bar,.state .dg-stop .n{display:none}
+ .legend>div,.road>div{padding:20px}
+ .rfw li{padding:28px 24px}
+ .notes{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cta-box{padding:28px 20px}
+ .gate-wrap .dg-win>*:not(.over){display:none}
+ .gate-wrap .over{position:static;display:block;padding:24px 12px}
+ .stop-demo .dg-bar,.stop-demo .dg-li .dr{display:none}
+ .stop-demo .lst{padding:12px}
+ .stop-demo .dg-li{grid-template-columns:56px minmax(0,1fr) auto}
+ .stop-demo .dg-li .net{text-align:left}
+ .desk .hud{right:auto;left:16px}
+ .foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24"><path d="M6 3.5h8.5l4 4v13H6z"/><path d="M14 3.5v4.5h4.5"/><path d="M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M4 20h4.5L19.5 9a2.1 2.1 0 0 0-3-3L5.5 17z"/><path d="M14.5 7.5l2 2"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M9.25 12.25l2 2 3.75-4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5h15v10.5h-9l-6 4.5z"/><path d="M8.5 9.5h7M8.5 12h4"/></symbol>
+ </defs>
+</svg>
+
+<header class="nav" id="nav" data-section="NAV">
+ <div class="wrap nav-in">
+  <a class="logo" href="#top" aria-label="druggai, back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#18181B"/><rect x="5" y="5" width="6" height="6" fill="#FAFAFA"/></svg>druggai</a>
+  <nav class="nav-links" aria-label="Main">
+   <a href="#states">Run states</a>
+   <a href="#what">What it does</a>
+   <a href="#card">Review screen</a>
+   <a href="#control">Safety</a>
+   <a href="#roadmap">Roadmap</a>
+  </nav>
+  <div class="nav-end">
+   <a class="btn btn-pri btn-sm" href="#dry-run">Book a 20-min demo</a>
+   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+ <div class="menu-panel" id="menu">
+  <a href="#states">Run states</a>
+  <a href="#what">What it does</a>
+  <a href="#card">Review screen</a>
+  <a href="#control">Safety</a>
+  <a href="#roadmap">Roadmap</a>
+  <a class="btn btn-pri" href="#dry-run">Book a 20-min demo</a>
+ </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" data-section="H11" aria-labelledby="h-hero">
+ <div class="wrap">
+  <h1 id="h-hero">A live view of every prescription in your run.</h1>
+  <p class="lede">druggai is a desktop app that runs beside PrimeRx on Windows 11 and macOS. It checks each Rx for better-paying NDCs, rebillable rejects and audit risk, then shows where each one stands.</p>
+  <div class="ctas">
+   <a class="btn btn-pri" href="#dry-run">Book a 20-min demo<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+   <a class="btn btn-sec" href="#dry-run">Free dry run on your data</a>
+  </div>
+  <figure class="hero-fig">
+   <div class="dg hero-mock">
+    <div class="dg-win" role="img" aria-label="Sample run of 48 prescriptions: 6 looking up, 4 go with the swap, 6 approved, 2 applied, 24 stay with current, 4 blocked, 2 lookup failed. Applying 3 of 8.">
+     <div class="dg-tbar"><span class="app">druggai</span><span class="dg-ind"><span class="dg-dot g"></span>PrimeRx</span><span class="dg-ind f wal">WAL OK</span><span class="sp"></span><span class="dg-tbtn">Snap Right</span><span class="dg-wc" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></i></span></div>
+     <div class="dg-run"><span class="dg-ring a"></span><span class="lbl">Applying 3 of 8…</span><span class="dg-bar"><i style="width:37%"></i></span><span class="f n">Rx 610491</span><span class="dg-stop">Stop <span class="n">· Ctrl+Alt+Esc</span></span></div>
+     <div class="sg">
+      <div class="sg-h"><span class="ttl">Run · <span class="n">48</span> Rx</span><span class="f">Started 10:38 · Pricing synced 10:41</span><span class="sp"></span><span class="dg-sample">Sample data</span></div>
+<div class="sg-r"><span class="dg-st wait"><span class="dg-ring"></span>Looking up…</span><span class="sg-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="L"></i><i class="L"></i><i class="L"></i><i class="L"></i><i class="L"></i><i class="L"></i></span><span class="sg-n n">6</span></div>
+<div class="sg-r"><span class="dg-st"><span class="dg-dot" style="color:var(--dg-green)"></span>Go with the swap</span><span class="sg-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="G"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="G"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="G"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="G"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">4</span></div>
+<div class="sg-r"><span class="dg-st ok"><span class="dg-dot"></span>Approved</span><span class="sg-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="P"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">6</span></div>
+<div class="sg-r"><span class="dg-st ok"><span class="dg-dot"></span>Applied</span><span class="sg-t" aria-hidden="true"><i></i><i class="A"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="A"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">2</span></div>
+<div class="sg-r"><span class="dg-st mute"><span class="dg-dot"></span>Stay with current</span><span class="sg-t" aria-hidden="true"><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i class="K"></i><i></i><i></i><i class="K"></i><i class="K"></i><i></i><i></i><i class="K"></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i></i><i class="K"></i><i class="K"></i><i></i><i></i><i class="K"></i><i class="K"></i><i class="K"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">24</span></div>
+<div class="sg-r"><span class="dg-st bad"><span class="dg-dot"></span>Blocked</span><span class="sg-t" aria-hidden="true"><i></i><i></i><i></i><i class="B"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="B"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="B"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="B"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">4</span></div>
+<div class="sg-r"><span class="dg-st bad"><span class="dg-dot"></span>Lookup failed</span><span class="sg-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="F"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="F"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sg-n n">2</span></div>
+      <div class="sg-f"><span class="f">Each square is one Rx, in queue order.</span><span class="sp"></span><span class="m n">Swap lookup: 42 of 48 done · 2 failed</span></div>
+     </div>
+    </div>
+   </div>
+   <figcaption>Sample data. A sample run of 48 prescriptions; every Rx sits in exactly one row.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="sec" id="states" data-section="S15" aria-labelledby="h-states">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">Run states</p><h2 id="h-states">Every run says exactly what it's doing.</h2></div>
+   <p class="sub">A batch of 30 to 200 Rx runs while you work in PrimeRx. The strip at the top of druggai always shows the current step, and what it needs from you.</p>
+  </div>
+  <div class="states">
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-run"><span class="dg-ring a"></span><span class="lbl">Reading Rx 12 of 40…</span><span class="dg-bar"><i style="width:30%"></i></span><span class="dg-stop">Stop</span></div></div></div>
+    <div><h3>Reading claims</h3><p>“Sync PrimeRx Claims” reads today's unbilled Rx: NDC, quantity, days supply, DAW code and BIN / PCN / Group.</p></div>
+   </article>
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-run"><span class="dg-ring a"></span><span class="lbl">Swap lookup: 30 of 73 done · <span class="r">2 failed</span></span><span class="dg-bar"><i style="width:41%"></i></span><span class="dg-stop">Stop</span></div></div></div>
+    <div><h3>Looking up equivalents</h3><p>The pricing API is asked for every NDC in the same GPI. Rows still waiting say “Looking up…”, never “no swap”.</p></div>
+   </article>
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-run"><span class="dg-dot a"></span><span class="lbl">Pricing paused: sign in to McKesson.</span><span class="sp"></span><span class="dg-btn sm pri">Continue Prices (6)</span></div></div></div>
+    <div><h3>Paused for a sign-in</h3><p>If a wholesaler needs a sign-in, pricing waits. Sign in once in the supplier window, then press Continue Prices.</p></div>
+   </article>
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-run"><span class="dg-ring a"></span><span class="lbl">Applying 3 of 8…</span><span class="dg-bar"><i style="width:37%"></i></span><span class="dg-stop">Stop</span></div></div></div>
+    <div><h3>Applying approved swaps</h3><p>Only approved rows are written. Each Rx is reopened in PrimeRx to check the new NDC was saved.</p></div>
+   </article>
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-runbar" style="border-top:0"><span class="dg-dot"></span>Stopped. <b style="color:var(--dg-ink)">8 of 20 applied, 12 left.</b><span class="sp"></span><span class="dg-btn sm">Continue</span></div></div></div>
+    <div><h3>Stopped</h3><p>Emergency Stop halts the run at once. Continue picks up at exactly the Rx where it stopped.</p></div>
+   </article>
+   <article class="state rv">
+    <div class="dg"><div class="dg-win"><div class="dg-runbar" style="border-top:0"><span>6 applied · <span class="r">1 failed</span> · 2 skipped</span><span class="sp"></span><span class="dg-btn sm">Retry 1 Failed</span><span class="dg-btn sm ghost">Reset</span></div></div></div>
+    <div><h3>Finished, with a failure</h3><p>A row only counts as applied once the re-check passes. Anything that failed stays in view with Retry.</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="legend" data-section="S41" aria-labelledby="h-legend">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">Status markers</p><h2 id="h-legend">What every status means.</h2></div>
+   <p class="sub">Status is always a dot and a word. Amber means waiting, red means blocked or failed, and green only ever means net gain.</p>
+  </div>
+  <div class="legend">
+   <div class="rv">
+    <h3>Waiting</h3><p class="lead">Something is still in progress.</p>
+    <ul>
+     <li><span class="dg"><span class="dg-st wait"><span class="dg-ring"></span>Looking up…</span></span><p>The pricing API hasn't answered for this Rx yet.</p></li>
+     <li><span class="dg"><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></span><p>A better-netting NDC was found and is waiting for a pharmacist.</p></li>
+     <li><span class="dg"><span class="dg-st wait"><span class="dg-dot"></span>Verify</span></span><p>The DAW field is blank. Confirm DAW 0 before it can be swapped.</p></li>
+    </ul>
+   </div>
+   <div class="rv">
+    <h3>Settled</h3><p class="lead">Decided, written or nothing to do.</p>
+    <ul>
+     <li><span class="dg"><span class="dg-st ok"><span class="dg-dot"></span>Approved</span></span><p>A pharmacist approved it. It's queued to be written.</p></li>
+     <li><span class="dg"><span class="dg-st ok"><span class="dg-dot"></span>Applied</span></span><p>Written to PrimeRx, reopened and verified.</p></li>
+     <li><span class="dg"><span class="dg-st mute"><span class="dg-dot"></span>Stay with current</span></span><p>The NDC on the Rx already nets the most. “Same net either way” means a tie.</p></li>
+    </ul>
+   </div>
+   <div class="rv">
+    <h3>Blocked or failed</h3><p class="lead">Needs a person, or can't be swapped.</p>
+    <ul>
+     <li><span class="dg"><span class="dg-st bad"><span class="dg-dot"></span>Lookup failed</span></span><p>The pricing API didn't answer. Retry it; it's never shown as “no swap”.</p></li>
+     <li><span class="dg"><span class="dg-st bad"><span class="dg-dot"></span>Apply failed</span></span><p>The re-check didn't find the new NDC in PrimeRx. Retry from the row.</p></li>
+     <li><span class="dg"><span class="dg-st bad"><span class="dg-dot"></span>Blocked · DAW 1</span></span><p>DAW 1–9, already-filled and controlled-substance Rx are never swapped.</p></li>
+    </ul>
+   </div>
+  </div>
+  <div class="green rv"><span class="dg"><span class="dg-money">Nets <span class="n">$5.67</span> more.</span></span><p><b>Green is only for money.</b> It marks the net gain of a suggested NDC over the current one. Sample data.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="what" data-section="S02" aria-labelledby="h-what">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">druggai in 30 seconds</p><h2 id="h-what">Reads, finds, and writes only what you approve.</h2></div>
+   <p class="sub">It runs on your pharmacy workstation, snapped to the right 45% of the screen beside PrimeRx, or full screen.</p>
+  </div>
+  <ol class="rfw rv">
+   <li><div class="top"><svg class="ic" aria-hidden="true"><use href="#i-read"/></svg><span class="num">01</span></div><h3>Reads</h3><p>Today's unbilled Rx from PrimeRx: Rx #, drug, NDC, quantity, days supply, DAW code and insurance BIN / PCN / Group.</p></li>
+   <li><div class="top"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span class="num">02</span></div><h3>Finds</h3><p>Better-paying or cheaper NDCs in the same GPI, rejected claims you can rebill, and claims that raise PBM audit risk.</p></li>
+   <li><div class="top"><svg class="ic" aria-hidden="true"><use href="#i-write"/></svg><span class="num">03</span></div><h3>Writes</h3><p>Only what a pharmacist approves. druggai types the new NDC into PrimeRx, reopens the Rx and checks it saved.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="card" data-section="S07" aria-labelledby="h-card">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">Review screen</p><h2 id="h-card">Every field on the swap card, explained.</h2></div>
+   <p class="sub">Each Rx gets one card: what's on the Rx today, the best alternative in the same GPI, and a verdict you can act on.</p>
+  </div>
+  <div class="dg dg-scroll card-shot rv">
+   <div class="frame">
+    <article class="dg-card mk-host" style="box-shadow:var(--dg-shadow)">
+     <span class="mk mk-abs" style="left:-11px;top:-11px" aria-hidden="true">1</span>
+     <div class="dg-ch"><span class="dg-idx">01</span><span class="dg-cb on"></span><span class="rx">Rx 610482</span><span class="pt">Jane Doe (sample)</span><span class="f">90 DS</span><span class="dg-chip">BIN 000000</span><span class="dg-chip">PCN DEMO</span><span class="dg-chip">GRP DEMO01</span><span>Sample Plan A</span><span class="dg-chip">DAW 0</span><span class="sp"></span><span class="dg-sample">Sample data</span><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></div>
+     <div class="dg-cbody">
+      <div class="dg-col mk-host">
+       <span class="mk mk-abs" style="right:12px;top:-11px" aria-hidden="true">2</span>
+       <span class="mk mk-abs" style="left:-11px;bottom:12px" aria-hidden="true">4</span>
+       <p class="dg-lbl"><span>Current NDC</span><span>KeySource</span></p>
+       <p class="dg-drug">Atorvastatin 40 mg ×90</p>
+       <dl class="dg-ids"><dt>NDC</dt><dd>10001-0412-90</dd><dt>GPI</dt><dd>9990-0412-0000-00</dd><dt>Pkg</dt><dd>90 tabs</dd></dl>
+       <dl class="dg-kv"><dt>Payer pays</dt><dd>$19.85</dd><dt>Cheapest cost</dt><dd>$7.04</dd><dt class="tot">Net for this Rx</dt><dd class="tot g">+$12.81</dd></dl>
+      </div>
+      <div class="dg-col sug mk-host">
+       <span class="mk mk-abs" style="right:12px;top:-11px" aria-hidden="true">3</span>
+       <p class="dg-lbl"><span>Suggested swap NDC</span><span>McKesson</span></p>
+       <p class="dg-drug">Atorvastatin 40 mg ×90</p>
+       <dl class="dg-ids"><dt>NDC</dt><dd>10002-0412-90</dd><dt>GPI</dt><dd>9990-0412-0000-00</dd><dt>Pkg</dt><dd>90 tabs · same</dd></dl>
+       <dl class="dg-kv"><dt>Payer pays</dt><dd>$24.10</dd><dt>Cheapest cost</dt><dd>$5.62</dd><dt class="tot">Net for this Rx</dt><dd class="tot g">+$18.48</dd></dl>
+      </div>
+      <div class="dg-col mk-host">
+       <span class="mk mk-abs" style="right:12px;top:-11px" aria-hidden="true">5</span>
+       <span class="mk mk-abs" style="right:-11px;bottom:17px" aria-hidden="true">6</span>
+       <p class="dg-lbl"><span>Decision</span></p>
+       <p class="dg-verdict">Go with the swap</p>
+       <span class="dg-money">Nets <span class="n">$5.67</span> more.</span>
+       <p class="dg-why">Same GPI and package size. Payer pays $4.25 more and it costs $1.42 less.</p>
+       <div class="dg-est"><span>Est. net for this Rx</span><b class="g">+$18.48</b></div>
+       <span class="dg-btn pri" style="width:100%">Approve &amp; Swap</span>
+      </div>
+     </div>
+     <div class="dg-cands"><div class="dg-cands-h"><span>2 NDCs in this GPI</span><span class="dg-seg"><span class="on">Matching PKG Size</span><span>All</span></span><span class="sp"></span><span>Approve &amp; Swap writes this NDC: <span class="n" style="color:var(--dg-ink)">10002-0412-90</span></span></div></div>
+    </article>
+   </div>
+  </div>
+  <ol class="notes">
+   <li class="rv"><span class="mk" aria-hidden="true">1</span><div><h3>The Rx</h3><p>Rx #, patient, days supply, BIN · PCN · Group, payer and DAW code. Only DAW 0 can be swapped.</p></div></li>
+   <li class="rv"><span class="mk" aria-hidden="true">2</span><div><h3>Current NDC</h3><p>What the payer pays for the NDC on the Rx today, and its cheapest wholesaler cost.</p></div></li>
+   <li class="rv"><span class="mk" aria-hidden="true">3</span><div><h3>Suggested NDC</h3><p>The best-netting NDC with the same drug, strength, form and package size.</p></div></li>
+   <li class="rv"><span class="mk" aria-hidden="true">4</span><div><h3>Net, for both</h3><p>Net = Payer pays − Cheapest cost, for the current NDC and every alternative in the GPI.</p></div></li>
+   <li class="rv"><span class="mk" aria-hidden="true">5</span><div><h3>Verdict</h3><p>Go with the swap, Stay with current, or Same net either way, with the reason in one line.</p></div></li>
+   <li class="rv"><span class="mk" aria-hidden="true">6</span><div><h3>One button writes</h3><p>Approve &amp; Swap is the only write. The Clinical Safety Gate shows the change first.</p></div></li>
+  </ol>
+  <p class="cap">Sample data. NDCs, patients and prices are illustrative.</p>
+ </div>
+</section>
+
+<section class="sec" id="control" data-section="S12" aria-labelledby="h-control">
+ <div class="wrap split">
+  <div class="txt rv">
+   <p class="eyebrow">Pharmacist in control</p>
+   <h2 id="h-control">Nothing changes until a pharmacist approves.</h2>
+   <p class="sub">druggai never makes a clinical decision. Before each write, the Clinical Safety Gate shows exactly what will change, with Abort selected.</p>
+   <ul class="checks">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg><div><b>Re-checked after saving</b><span>druggai reopens the Rx to confirm the new NDC is there. If not, the row shows “Apply failed”.</span></div></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg><div><b>Hard limits</b><span>DAW 1–9, filled and controlled Rx are blocked. Blank DAW or unknown fill status is confirmed first.</span></div></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Pending is never “no swap”</b><span>A slow lookup shows “Looking up…”; a failed one shows “Lookup failed” with Retry.</span></div></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><div><b>The assistant can't approve</b><span>It can explain and search. Approvals go through the review screen and the gate.</span></div></li>
+   </ul>
+  </div>
+  <div class="dg gate-wrap rv">
+   <div class="dg-win">
+    <div class="dg-tbar"><span class="app">druggai</span><span class="dg-ind"><span class="dg-dot g"></span>PrimeRx</span><span class="sp"></span><span class="dg-tbtn">Snap Right</span></div>
+    <div class="dg-head"><div><p class="dg-kick">04 · Margin Optimization &amp; NCPDP Recovery</p><p class="dg-title">Billing, NDC Swaps &amp; Claims Recovery</p></div></div>
+    <div class="dg-tabs"><span class="dg-tab on">NDC Swaps <em>48</em></span><span class="dg-tab">Claims Queue <em>4</em></span><span class="dg-tab">Worklist <em>3</em></span><span class="dg-tab">Aberrant <em class="r">1</em></span></div>
+    <div class="dg-pane">
+     <div class="dg-list">
+      <div class="dg-li bg"><span class="rx">610482</span><span class="dr">Atorvastatin 40 mg ×90</span><span class="net g">+$5.67</span><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></div>
+      <div class="dg-li bg"><span class="rx">610491</span><span class="dr">Amlodipine 10 mg ×30</span><span class="net g">+$2.24</span><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></div>
+      <div class="dg-li bg"><span class="rx">610487</span><span class="dr">Metformin ER 500 mg ×180</span><span class="net f">—</span><span class="dg-st mute"><span class="dg-dot"></span>Stay with current</span></div>
+      <div class="dg-li bg"><span class="rx">610502</span><span class="dr">Lisinopril 20 mg ×90</span><span class="net f">—</span><span class="dg-st wait"><span class="dg-ring"></span>Looking up…</span></div>
+      <div class="dg-li bg dim"><span class="rx">610511</span><span class="dr">Losartan 50 mg ×90</span><span class="net">—</span><span class="dg-st bad"><span class="dg-dot"></span>Blocked · DAW 1</span></div>
+      <div class="dg-li bg"><span class="rx">610495</span><span class="dr">Sertraline 50 mg ×30</span><span class="net f">$0.00</span><span class="dg-st mute"><span class="dg-dot"></span>Same net either way</span></div>
+     </div>
+    </div>
+    <div class="dg-scrim over">
+     <div class="dg-gate" role="group" aria-label="Clinical Safety Gate, sample">
+     <div class="dg-gate-h"><p class="eb"><span class="dg-dot"></span>Clinical Safety Gate</p><p class="tt">Write new NDC to PrimeRx?</p><p>druggai will open the Rx in PrimeRx, change the NDC, save, then reopen it to check the change was saved.</p></div>
+     <dl><dt>Patient</dt><dd>Jane Doe (sample)</dd><dt>Rx #</dt><dd class="n">610482</dd><dt>Drug</dt><dd>Atorvastatin 40 mg ×90</dd><dt>NDC</dt><dd class="n"><span class="old">10001-0412-90</span> → 10002-0412-90</dd><dt>Gain</dt><dd class="n g">+$5.67 vs current NDC</dd></dl>
+     <div class="dg-gate-f"><span class="hint">Sample data</span><span class="dg-btn dan ring">Abort</span><span class="dg-btn">Approve</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="stop" data-section="S25" aria-labelledby="h-stop">
+ <div class="wrap split rev">
+  <div class="dg stop-demo rv">
+   <div class="dg-win">
+    <div class="dg-tbar"><span class="app">druggai</span><span class="dg-ind"><span class="dg-dot g"></span>PrimeRx</span><span class="sp"></span><span class="dg-sample" style="margin-right:10px">Sample data</span></div>
+    <div id="stop-strip" aria-live="polite">
+     <div class="dg-run" data-state="run"><span class="dg-ring a"></span><span class="lbl" id="stop-lbl">Applying 9 of 20…</span><span class="dg-bar"><i id="stop-bar" style="width:45%"></i></span><button type="button" class="dg-btn dan sm" id="stop-btn">Stop · Ctrl+Alt+Esc</button></div>
+     <div class="dg-runbar" data-state="stopped" hidden style="border-top:0;border-bottom:1px solid var(--dg-line)"><span class="dg-dot"></span>Stopped. <b style="color:var(--dg-ink)" id="stop-left">8 of 20 applied, 12 left.</b><span class="sp"></span><button type="button" class="dg-btn sm" id="cont-btn">Continue</button></div>
+    </div>
+    <div class="lst">
+     <div class="dg-list">
+      <div class="dg-li"><span class="rx">610482</span><span class="dr">Atorvastatin 40 mg ×90</span><span class="net g">+$5.67</span><span class="dg-st ok"><span class="dg-dot"></span>Applied</span></div>
+      <div class="dg-li"><span class="rx">610491</span><span class="dr">Amlodipine 10 mg ×30</span><span class="net g">+$2.24</span><span id="stop-row"><span class="dg-st wait"><span class="dg-ring"></span>Applying…</span></span></div>
+      <div class="dg-li dim"><span class="rx">610511</span><span class="dr">Losartan 50 mg ×90</span><span class="net">—</span><span class="dg-st bad"><span class="dg-dot"></span>Blocked · DAW 1</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="txt rv">
+   <p class="eyebrow">Emergency Stop</p>
+   <h2 id="h-stop">Stop any run, the moment you need to.</h2>
+   <p class="sub">Emergency Stop halts a run instantly. Resume from exactly where it stopped, whenever you are ready.</p>
+   <div class="dg keyrow"><span class="dg-keys"><span class="dg-key">Ctrl</span>+<span class="dg-key">Alt</span>+<span class="dg-key">Esc</span>&nbsp;Windows</span><span class="dg-keys"><span class="dg-key">⌘</span>+<span class="dg-key">⇧</span>+<span class="dg-key">Esc</span>&nbsp;macOS</span></div>
+   <p class="hint">Try it: press Stop in the sample run, then Continue.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="hud" data-section="S43" aria-labelledby="h-hud">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">Companion HUD</p><h2 id="h-hud">Work in PrimeRx while druggai runs.</h2></div>
+   <p class="sub">When druggai is hidden behind PrimeRx, a small always-on-top window keeps the run's status in view, with Stop one click away.</p>
+  </div>
+  <div class="dg dg-scroll rv">
+   <div class="desk" style="min-width:780px">
+    <div class="dg-pms" aria-label="Generic pharmacy system illustration">
+     <div class="dg-pms-t">PrimeRx (illustration)<span class="tag">Rx entry</span></div>
+     <div class="dg-pms-m"><span>File</span><span>Rx</span><span>Patient</span><span>Claims</span><span>Reports</span></div>
+     <div class="dg-pms-f">
+      <div><label>Rx #</label><div class="v">610491</div></div>
+      <div><label>Patient</label><div class="v">Lee, Ana (sample)</div></div>
+      <div><label>Qty</label><div class="v">30</div></div>
+      <div><label>Days supply</label><div class="v">30</div></div>
+      <div style="grid-column:span 2"><label>Drug</label><div class="v">Amlodipine 10 mg tab</div></div>
+      <div class="hl"><label>NDC</label><div class="v">10005-0331-30</div></div>
+      <div><label>DAW</label><div class="v">0</div></div>
+      <div><label>BIN</label><div class="v">000000</div></div>
+      <div><label>PCN</label><div class="v">DEMO</div></div>
+      <div><label>Group</label><div class="v">DEMO01</div></div>
+      <div><label>Status</label><div class="v">Unbilled</div></div>
+     </div>
+     <div class="dg-pms-g">
+      <div><span>Rx #</span><span>Drug</span><span>NDC</span><span>DAW</span></div>
+      <div><span>610482</span><span>Atorvastatin 40 mg</span><span>10002-0412-90</span><span>0</span></div>
+      <div class="sel"><span>610491</span><span>Amlodipine 10 mg</span><span>10005-0331-30</span><span>0</span></div>
+      <div><span>610502</span><span>Lisinopril 20 mg</span><span>10006-0108-90</span><span>0</span></div>
+      <div><span>610511</span><span>Losartan 50 mg</span><span>10007-0520-90</span><span>1</span></div>
+     </div>
+    </div>
+    <div class="hud"><span class="dg-hud"><span class="app">druggai</span><span>Applying 3 of 8…</span><span class="dg-bar"><i style="width:37%"></i></span><span class="dg-stop">Stop</span></span></div>
+   </div>
+  </div>
+  <p class="cap">Sample data. The pharmacy system is a generic illustration, not a screenshot.</p>
+  <ul class="facts3">
+   <li class="rv"><h3>Snap Right</h3><p>druggai is designed for the right 45% of the screen, about 860px, at 125–150% scaling.</p></li>
+   <li class="rv"><h3>Operations Ledger</h3><p>Every change is logged with its time. Deleting a row in druggai changes nothing in PrimeRx.</p></li>
+   <li class="rv"><h3>Pharmacy Assistant</h3><p>Ask why an Rx was flagged or what a reject code means. It explains; it can't approve.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec" id="roadmap" data-section="S44" aria-labelledby="h-road">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><p class="eyebrow">Roadmap</p><h2 id="h-road">Changelog and roadmap, once confirmed.</h2></div>
+   <p class="sub">We'll publish dated releases and what's next here. Until items are confirmed, these slots stay as placeholders.</p>
+  </div>
+  <div class="road">
+   <div class="rv"><h3>Shipped</h3><ul><li><span class="num">[Date]</span>[Release note, to be confirmed]</li><li><span class="num">[Date]</span>[Release note, to be confirmed]</li></ul></div>
+   <div class="rv"><h3>In progress</h3><ul><li><span class="num">[Target]</span>[Roadmap item, to be confirmed]</li><li><span class="num">[Target]</span>[Roadmap item, to be confirmed]</li></ul></div>
+   <div class="rv"><h3>Planned</h3><ul><li><span class="num">[Target]</span>[Roadmap item, to be confirmed]</li><li><span class="num">[Target]</span>[Roadmap item, to be confirmed]</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+<section class="sec" id="dry-run" data-section="S35" aria-labelledby="h-dry">
+ <div class="wrap">
+  <div class="cta-box rv">
+   <div>
+    <h2 id="h-dry">See your own run before anything changes.</h2>
+    <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+    <p class="sub">We run druggai on a batch of your real prescriptions and show what it would find. It's read-only: nothing is written to PrimeRx.</p>
+    <ul class="ticks">
+     <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Read-only, start to finish</li>
+     <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nothing is written to PrimeRx</li>
+     <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Every swap, reject and audit flag it would show</li>
+    </ul>
+    <div class="ctas">
+     <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+     <a class="btn btn-pri" href="mailto:[contact email]">Free dry run on your data<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <a class="btn btn-sec" href="mailto:[contact email]">Book a 20-min demo</a>
+    </div>
+   </div>
+   <div class="dg dg-scroll">
+    <div class="dg-win" style="min-width:470px">
+     <div class="dg-tbar"><span class="app">druggai</span><span class="dg-ind"><span class="dg-dot g"></span>PrimeRx</span><span class="sp"></span><span class="dg-tbtn">Snap Right</span><span class="dg-wc" aria-hidden="true"><i><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></i><i><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></i></span></div>
+     <div class="dg-tabs"><span class="dg-tab on">NDC Swaps <em>48</em></span><span class="dg-tab">Claims Queue <em>4</em></span><span class="dg-tab">Aberrant <em class="r">1</em></span></div>
+     <div class="dg-sum"><span><b>48</b>scripts</span><span class="g"><b>9</b>to swap</span><span><b>27</b>to keep</span><span class="a"><b>6</b>waiting for prices</span><span class="sp"></span><span class="dg-sample">Sample data</span></div>
+     <div class="dg-pane">
+      <div class="dg-list">
+       <div class="dg-li" style="grid-template-columns:56px minmax(0,1fr) 58px 128px"><span class="rx">610482</span><span class="dr">Atorvastatin 40 mg ×90</span><span class="net g">+$5.67</span><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></div>
+       <div class="dg-li" style="grid-template-columns:56px minmax(0,1fr) 58px 128px"><span class="rx">610491</span><span class="dr">Amlodipine 10 mg ×30</span><span class="net g">+$2.24</span><span class="dg-st wait"><span class="dg-dot"></span>Suggested</span></div>
+       <div class="dg-li" style="grid-template-columns:56px minmax(0,1fr) 58px 128px"><span class="rx">610487</span><span class="dr">Metformin ER 500 mg ×180</span><span class="net f">—</span><span class="dg-st mute"><span class="dg-dot"></span>Stay with current</span></div>
+       <div class="dg-li" style="grid-template-columns:56px minmax(0,1fr) 58px 128px"><span class="rx">610502</span><span class="dr">Lisinopril 20 mg ×90</span><span class="net f">—</span><span class="dg-st wait"><span class="dg-ring"></span>Looking up…</span></div>
+      </div>
+     </div>
+     <div class="dg-runbar"><span class="dg-dot"></span>Dry run · nothing written to PrimeRx</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="foot" id="foot" data-section="S46">
+ <div class="wrap">
+  <div class="foot-top">
+   <div>
+    <a class="logo" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#18181B"/><rect x="5" y="5" width="6" height="6" fill="#FAFAFA"/></svg>druggai</a>
+    <p>A desktop app for independent pharmacies on PrimeRx. Windows 11 first, macOS too.</p>
+   </div>
+   <div><h3>Product</h3><ul><li><a href="#states">Run states</a></li><li><a href="#legend">Status markers</a></li><li><a href="#card">Swap card</a></li><li><a href="#hud">Companion HUD</a></li></ul></div>
+   <div><h3>Safety</h3><ul><li><a href="#control">Pharmacist control</a></li><li><a href="#stop">Emergency Stop</a></li></ul></div>
+   <div><h3>Contact</h3><ul><li><a href="#dry-run">Book a demo</a></li><li>[contact email]</li><li>[company address]</li><li>[social links]</li></ul></div>
+   <div><h3>Legal</h3><ul><li>[Privacy policy]</li><li>[Terms]</li></ul></div>
+  </div>
+  <div class="foot-bot">
+   <p>© 2026 [Company legal name]</p>
+   <p>All figures in product mocks on this page are sample data.</p>
+   <!-- CONFIRM: trademark line, usage permission not confirmed -->
+   <p>PrimeRx, McKesson and KeySource are trademarks of their respective owners. druggai is not affiliated with or endorsed by them.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var d=document;
+ d.documentElement.classList.add('js');
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ var nav=d.getElementById('nav');
+ function onScroll(){ if(nav) nav.classList.toggle('scrolled', window.scrollY>4); }
+ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+ var mb=d.querySelector('.menu-btn'), panel=d.getElementById('menu');
+ if(mb&&panel){
+  mb.addEventListener('click', function(){
+   var open=mb.getAttribute('aria-expanded')==='true';
+   mb.setAttribute('aria-expanded', String(!open));
+   mb.setAttribute('aria-label', open?'Open menu':'Close menu');
+   panel.classList.toggle('open', !open);
+  });
+  panel.addEventListener('click', function(e){
+   if(e.target.closest('a')){ mb.setAttribute('aria-expanded','false'); mb.setAttribute('aria-label','Open menu'); panel.classList.remove('open'); }
+  });
+ }
+
+ if(!reduce && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.remove('pre'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  [].forEach.call(d.querySelectorAll('.rv'), function(el){
+   if(el.getBoundingClientRect().top > window.innerHeight){ el.classList.add('pre'); io.observe(el); }
+  });
+ }
+
+ /* Emergency Stop demo: changes only on user action */
+ var strip=d.getElementById('stop-strip'), stopBtn=d.getElementById('stop-btn'), contBtn=d.getElementById('cont-btn');
+ var runEl=strip&&strip.querySelector('[data-state="run"]'), stEl=strip&&strip.querySelector('[data-state="stopped"]');
+ var lbl=d.getElementById('stop-lbl'), bar=d.getElementById('stop-bar'), left=d.getElementById('stop-left'), row=d.getElementById('stop-row');
+ if(strip&&stopBtn&&contBtn&&runEl&&stEl&&lbl&&bar&&left&&row){
+  var applied=8, total=20;
+  stopBtn.addEventListener('click', function(){
+   left.textContent=applied+' of '+total+' applied, '+(total-applied)+' left.';
+   row.innerHTML='<span class="dg-st mute"><span class="dg-dot"></span>Stopped · resumes here</span>';
+   runEl.hidden=true; stEl.hidden=false; contBtn.focus();
+  });
+  contBtn.addEventListener('click', function(){
+   lbl.textContent='Applying '+(applied+1)+' of '+total+'…';
+   bar.style.width=Math.round(applied/total*100+5)+'%';
+   row.innerHTML='<span class="dg-st wait"><span class="dg-ring"></span>Applying…</span>';
+   stEl.hidden=true; runEl.hidden=false; stopBtn.focus();
+  });
+ }
+})();
+</script>
+<script src="versions.js" defer></script>
+</body>
+</html>

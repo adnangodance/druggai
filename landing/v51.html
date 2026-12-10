@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<!-- druggai landing v51 · Mintlify · Lineup: NAV › H01 › S01 › S08 › S23 › S16 › S22 › S20 › S39 › S35 › S46 -->
+<!-- CONFIRM: third-party names (PrimeRx, McKesson, KeySource): usage permission not confirmed. Plain text only, no logos. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>druggai: The Intelligent Margin Platform (v51 Mintlify)</title>
+<meta name="description" content="A desktop app for Windows 11 and macOS beside PrimeRx. Finds better-paying equivalent NDCs, rebillable rejected claims, and PBM audit risk—and writes nothing without pharmacist approval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F7F7F8;
+  --bg-subtle:#FAFAFA;
+  --surface:#FFFFFF;
+  --ink:#0D0E12;
+  --ink-2:#272A33;
+  --muted:#5E6472;
+  --muted-2:#7A8191;
+  --line:rgba(13,14,18,0.085);
+  --line-strong:rgba(13,14,18,0.14);
+
+  /* Signature Mintlify emerald/mint brand palette */
+  --mint:#0D9373;
+  --mint-bright:#18E299;
+  --mint-deep:#0A6E56;
+  --mint-soft:rgba(13,147,115,0.08);
+  --mint-bd:rgba(13,147,115,0.22);
+
+  /* Semantic status colors (AA contrast) */
+  --green:#067647;
+  --green-bg:#E8F7EF;
+  --green-bd:#B3E2CA;
+  --amber:#B54708;
+  --amber-bg:#FEF3E2;
+  --amber-bd:#F5CFA0;
+  --red:#D92D20;
+  --red-text:#B42318;
+  --red-bg:#FEECEB;
+  --red-bd:#F4B8B3;
+
+  --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --shadow-window:0 28px 80px -20px rgba(7,35,44,0.22), 0 8px 24px -8px rgba(7,35,44,0.10), 0 0 0 1px rgba(13,14,18,0.08);
+  --shadow-card:0 1px 2px rgba(13,14,18,0.04), 0 0 0 1px rgba(13,14,18,0.075);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+
+.mono{font-family:var(--mono)}
+.tn,.mono,table{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.skip{
+  position:absolute;left:16px;top:-80px;
+  background:var(--ink);color:#fff;padding:10px 16px;
+  border-radius:9999px;font:600 14px var(--sans);text-decoration:none;z-index:100;
+}
+.skip:focus{top:14px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap-wide{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* Eyebrows, badges, pills */
+.eyebrow{
+  display:inline-block;
+  font:600 11.5px/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mint);
+  margin-bottom:14px;
+}
+.sample-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font:500 10.5px/1 var(--mono);
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);
+  background:var(--bg-soft);
+  border:1px solid var(--line-strong);
+  border-radius:9999px;
+  padding:4px 9px;
+  white-space:nowrap;
+}
+.sample-tag.dark{
+  background:rgba(255,255,255,0.08);
+  border-color:rgba(255,255,255,0.16);
+  color:#C4D2CE;
+}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;background:var(--ink)}
+.dot.g{background:var(--green)}
+.dot.m{background:var(--mint-bright)}
+.dot.a{background:var(--amber)}
+.dot.r{background:var(--red)}
+.dot.gy{background:#9CA3AF}
+
+.st{
+  display:inline-flex;align-items:center;gap:6px;
+  font:500 12px/1.2 var(--sans);white-space:nowrap;
+}
+.st.g{color:var(--green)}
+.st.a{color:var(--amber)}
+.st.r{color:var(--red-text)}
+.st.gy{color:var(--muted)}
+
+.pill-net{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--green-bg);color:var(--green);
+  border:1px solid var(--green-bd);
+  border-radius:9999px;padding:3px 10px;
+  font:600 12px/1.3 var(--sans);white-space:nowrap;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font:500 11px/1.1 var(--mono);
+  color:var(--ink-2);background:var(--bg-soft);
+  border:1px solid var(--line-strong);
+  border-radius:6px;padding:3px 7px;white-space:nowrap;
+}
+
+/* Mintlify signature pill buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:9999px;
+  font:500 14px/1.2 var(--sans);text-decoration:none;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-dark:hover{background:#23262F}
+.btn-light{background:#fff;color:var(--ink);border-color:rgba(255,255,255,0.9)}
+.btn-light:hover{background:#F2F6F5}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-outline:hover{background:var(--bg-soft);border-color:rgba(13,14,18,0.25)}
+.btn-ghost-hero{background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22)}
+.btn-ghost-hero:hover{background:rgba(255,255,255,0.2)}
+.btn-mint{background:var(--mint);color:#fff;border-color:var(--mint)}
+.btn-mint:hover{background:var(--mint-deep)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:#B42318}
+.btn-sm{padding:7px 13px;font-size:13px}
+.btn-xs{padding:5px 10px;font-size:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ================= NAV ================= */
+.nav-wrap{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:transparent;
+  border-bottom:1px solid transparent;
+}
+.nav-wrap.scrolled{
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom-color:var(--line);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:0 24px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;
+  font:600 18px/1 var(--sans);letter-spacing:-0.03em;text-decoration:none;
+  color:#fff;
+}
+.nav-wrap.scrolled .brand{color:var(--ink)}
+.brand-mark{width:22px;height:22px;display:block;flex:none}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  padding:7px 12px;border-radius:9999px;
+  font:500 14px/1 var(--sans);text-decoration:none;
+  color:rgba(255,255,255,0.88);
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.12)}
+.nav-wrap.scrolled .nav-links a{color:var(--muted)}
+.nav-wrap.scrolled .nav-links a:hover{color:var(--ink);background:var(--bg-soft)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-actions .btn-nav-sec{
+  background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.18);
+}
+.nav-actions .btn-nav-sec:hover{background:rgba(255,255,255,0.2)}
+.nav-actions .btn-nav-pri{background:#fff;color:var(--ink);border-color:#fff}
+.nav-actions .btn-nav-pri:hover{background:#EEF5F3}
+.nav-wrap.scrolled .btn-nav-sec{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.nav-wrap.scrolled .btn-nav-sec:hover{background:var(--bg-soft)}
+.nav-wrap.scrolled .btn-nav-pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav-wrap.scrolled .btn-nav-pri:hover{background:#23262F}
+
+.menu-btn{
+  display:none;background:rgba(255,255,255,0.14);color:#fff;
+  border:1px solid rgba(255,255,255,0.25);border-radius:9999px;
+  padding:7px 14px;font:500 13px/1 var(--sans);cursor:pointer;
+}
+.nav-wrap.scrolled .menu-btn{background:var(--bg-soft);color:var(--ink);border-color:var(--line-strong)}
+
+.mobile-drawer{
+  display:none;
+  background:#fff;border-bottom:1px solid var(--line);
+  padding:12px 24px 20px;
+}
+.mobile-drawer.open{display:block}
+.mobile-drawer a{
+  display:block;padding:11px 0;border-bottom:1px solid var(--line);
+  font:500 15px var(--sans);text-decoration:none;color:var(--ink);
+}
+.mobile-drawer .m-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+@media (max-width:920px){
+  .nav-links,.nav-actions{display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+}
+
+/* ================= HERO (MINTLIFY ATMOSPHERIC SKY + FLOATING APP WINDOW) ================= */
+.hero{
+  position:relative;
+  padding:108px 0 32px;
+  overflow:clip;
+}
+.hero-backdrop{
+  position:absolute;inset:0 0 220px 0;z-index:-1;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #093549 0%, #0E5872 34%, #26828E 60%, #7BBFB8 81%, #DCEEEB 94%, #FFFFFF 100%);
+}
+.hero-landscape{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:340px;
+  pointer-events:none;display:block;
+}
+.hero-head{
+  text-align:center;
+  max-width:740px;
+  margin:0 auto 44px;
+  padding:0 20px;
+}
+.announce-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(7,35,44,0.38);
+  border:1px solid rgba(255,255,255,0.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:9999px;
+  padding:4px 12px 4px 5px;
+  font:500 13px/1.2 var(--sans);
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:26px;
+}
+.announce-pill:hover{background:rgba(7,35,44,0.52)}
+.pill-tag{
+  background:var(--mint);color:#fff;
+  font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 8px;border-radius:9999px;
+}
+.hero h1{
+  font:600 clamp(40px, 5.4vw, 64px)/1.06 var(--sans);
+  letter-spacing:-0.036em;
+  color:#FFFFFF;
+  margin-bottom:20px;
+}
+.hero-sub{
+  font:400 clamp(16.5px, 1.8vw, 18.5px)/1.58 var(--sans);
+  color:rgba(255,255,255,0.88);
+  max-width:56ch;
+  margin:0 auto 28px;
+}
+/* Mintlify translucent pill CTA capsule */
+.hero-capsule{
+  display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:6px;
+  border-radius:9999px;
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.hero-capsule-note{
+  display:block;margin-top:14px;
+  font:400 12.5px/1.4 var(--mono);
+  color:rgba(255,255,255,0.78);
+}
+
+/* Floating Mintlify-Style 3-Column Interactive App Window */
+.app-shell-wrap{
+  max-width:1160px;margin:0 auto;padding:0 20px;
+}
+.app-shell{
+  background:#FFFFFF;
+  border-radius:20px;
+  box-shadow:var(--shadow-window);
+  overflow:hidden;
+  color:var(--ink);
+}
+.app-shell.theme-dark{
+  background:#0B0D10;
+  color:#ECEFF4;
+  box-shadow:0 28px 80px -20px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.12);
+}
+.app-chrome{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  background:rgba(250,250,250,0.92);
+}
+.app-shell.theme-dark .app-chrome{
+  background:#111419;border-bottom-color:rgba(255,255,255,0.09);
+}
+.chrome-left{display:flex;align-items:center;gap:12px;min-width:0}
+.win-dots{display:inline-flex;gap:6px}
+.win-dots span{width:10px;height:10px;border-radius:50%;background:rgba(13,14,18,0.14)}
+.app-shell.theme-dark .win-dots span{background:rgba(255,255,255,0.18)}
+.chrome-brand{display:inline-flex;align-items:center;gap:7px;font:600 13.5px/1 var(--sans);letter-spacing:-0.02em}
+.chrome-search{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line-strong);
+  border-radius:9999px;padding:5px 10px 5px 12px;
+  width:240px;max-width:100%;
+}
+.app-shell.theme-dark .chrome-search{
+  background:#181C22;border-color:rgba(255,255,255,0.12);
+}
+.chrome-search input{
+  border:0;background:transparent;outline:none;width:100%;
+  font:400 12.5px var(--sans);color:inherit;
+}
+.chrome-search kbd{
+  font:500 10.5px var(--mono);color:var(--muted);
+  border:1px solid var(--line-strong);border-radius:5px;padding:1px 5px;
+}
+.chrome-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1px solid var(--line-strong);border-radius:9999px;
+  padding:4px 10px;font:500 11.5px var(--sans);cursor:pointer;color:var(--ink-2);
+}
+.app-shell.theme-dark .theme-toggle{
+  background:#181C22;border-color:rgba(255,255,255,0.14);color:#D5DCE5;
+}
+
+/* 3-Column Documentation/App Interior (Mintlify signature layout) */
+.app-grid{
+  display:grid;
+  grid-template-columns:224px minmax(0,1fr) 256px;
+  min-height:530px;
+}
+.app-side{
+  border-right:1px solid var(--line);
+  padding:16px 12px;
+  background:#FCFCFD;
+  display:flex;flex-direction:column;gap:18px;
+}
+.app-shell.theme-dark .app-side{
+  background:#0E1115;border-right-color:rgba(255,255,255,0.08);
+}
+.side-group-title{
+  font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted-2);padding:0 10px;margin-bottom:6px;
+}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-align:left;border:0;background:transparent;
+  padding:7px 10px;border-radius:8px;cursor:pointer;
+  font:500 13px/1.3 var(--sans);color:var(--muted);
+}
+.side-btn:hover{background:rgba(13,14,18,0.045);color:var(--ink)}
+.app-shell.theme-dark .side-btn:hover{background:rgba(255,255,255,0.06);color:#fff}
+.side-btn[aria-selected="true"]{
+  background:var(--mint-soft);color:var(--mint-deep);font-weight:600;
+}
+.app-shell.theme-dark .side-btn[aria-selected="true"]{
+  background:rgba(24,226,153,0.12);color:var(--mint-bright);
+}
+.side-count{
+  font:500 11px/1 var(--mono);padding:2px 6px;border-radius:9999px;
+  background:rgba(13,14,18,0.06);color:var(--muted);
+}
+.side-btn[aria-selected="true"] .side-count{
+  background:rgba(13,147,115,0.16);color:var(--mint-deep);
+}
+.app-shell.theme-dark .side-btn[aria-selected="true"] .side-count{
+  background:rgba(24,226,153,0.2);color:var(--mint-bright);
+}
+
+.app-main{padding:20px 22px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.app-kicker-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-kicker{font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.app-shell.theme-dark .app-kicker{color:var(--mint-bright)}
+.app-title{font:600 19px/1.2 var(--sans);letter-spacing:-0.02em;margin-top:4px}
+
+.app-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-btn{
+  border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);
+  border-radius:8px;padding:5px 10px;font:500 12px/1.2 var(--sans);cursor:pointer;
+}
+.tool-btn:hover{background:var(--bg-soft)}
+.app-shell.theme-dark .tool-btn{background:#161A20;border-color:rgba(255,255,255,0.12);color:#D5DCE5}
+.tool-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.app-shell.theme-dark .tool-btn.primary{background:var(--mint);color:#fff;border-color:var(--mint)}
+
+.summary-bar{
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+  padding:9px 12px;border-radius:10px;
+  background:var(--bg-soft);border:1px solid var(--line);
+  font:500 12px/1.4 var(--sans);color:var(--muted);
+}
+.app-shell.theme-dark .summary-bar{background:#13171D;border-color:rgba(255,255,255,0.08);color:#9BA6B2}
+.summary-bar strong{color:var(--ink);font-weight:600}
+.app-shell.theme-dark .summary-bar strong{color:#F2F5F8}
+.summary-bar .gain{color:var(--green);font-family:var(--mono);font-weight:600}
+.app-shell.theme-dark .summary-bar .gain{color:#4ADE80}
+
+/* Featured Swap Card inside Hero App Window */
+.swap-card{
+  border:1px solid var(--line-strong);
+  border-radius:14px;overflow:hidden;
+  background:#fff;
+}
+.app-shell.theme-dark .swap-card{background:#12161C;border-color:rgba(255,255,255,0.1)}
+.sc-head{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  background:var(--bg-subtle);font-size:12px;
+}
+.app-shell.theme-dark .sc-head{background:#161B22;border-bottom-color:rgba(255,255,255,0.08)}
+.sc-head .rx{font:600 12px var(--mono)}
+.sc-head .right-st{margin-left:auto}
+.sc-body{padding:14px}
+.sc-drug-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sc-drug{font:600 14.5px/1.3 var(--sans)}
+.sc-gpi{font:400 11.5px var(--mono);color:var(--muted)}
+
+.sc-cols{
+  display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:10px;
+}
+.ndc-box{
+  border:1px solid var(--line);border-radius:10px;padding:10px 11px;
+  background:var(--bg-subtle);
+}
+.app-shell.theme-dark .ndc-box{background:#0E1217;border-color:rgba(255,255,255,0.08)}
+.ndc-box.sug{
+  border-color:var(--green-bd);background:rgba(232,247,239,0.52);
+}
+.app-shell.theme-dark .ndc-box.sug{
+  border-color:rgba(74,222,128,0.28);background:rgba(22,101,52,0.18);
+}
+.ndc-label{font:600 10px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ndc-code{font:600 12.5px/1.2 var(--mono);margin-bottom:8px}
+.ndc-line{display:flex;justify-content:space-between;font:400 12px/1.5 var(--sans);color:var(--muted)}
+.ndc-line span:last-child{font-family:var(--mono);color:var(--ink)}
+.app-shell.theme-dark .ndc-line span:last-child{color:#E6ECF2}
+.ndc-net{
+  display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;
+  border-top:1px solid var(--line);font:600 12.5px/1.3 var(--sans);
+}
+.ndc-net .val{font-family:var(--mono);color:var(--green)}
+.app-shell.theme-dark .ndc-net .val{color:#4ADE80}
+
+.decision-box{
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.app-shell.theme-dark .decision-box{border-color:rgba(255,255,255,0.09);background:#151A21}
+.verdict-title{font:600 13.5px/1.2 var(--sans)}
+.verdict-sub{font:400 11.5px/1.4 var(--sans);color:var(--muted)}
+
+/* Mini queue preview rows inside Hero App Window */
+.mini-list{
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.app-shell.theme-dark .mini-list{border-color:rgba(255,255,255,0.08)}
+.mini-row{
+  display:grid;grid-template-columns:68px minmax(0,1.4fr) auto auto;gap:10px;align-items:center;
+  padding:8px 12px;font-size:12.5px;border-bottom:1px solid var(--line);
+}
+.mini-row:last-child{border-bottom:0}
+.app-shell.theme-dark .mini-row{border-bottom-color:rgba(255,255,255,0.07)}
+.mini-row .rx{font:500 11.5px var(--mono);color:var(--muted)}
+
+/* Right Sidebar (On this Rx + Assistant) */
+.app-right{
+  border-left:1px solid var(--line);
+  padding:16px 14px;
+  background:#FCFCFD;
+  display:flex;flex-direction:column;gap:14px;
+}
+.app-shell.theme-dark .app-right{
+  background:#0E1115;border-left-color:rgba(255,255,255,0.08);
+}
+.rhs-box{
+  border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;
+}
+.app-shell.theme-dark .rhs-box{background:#14181F;border-color:rgba(255,255,255,0.08)}
+.rhs-k{font:600 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.formula-pill{
+  font:500 11.5px/1.5 var(--mono);
+  background:var(--mint-soft);color:var(--mint-deep);
+  border:1px solid var(--mint-bd);border-radius:8px;padding:8px 9px;
+}
+.app-shell.theme-dark .formula-pill{
+  background:rgba(24,226,153,0.1);color:var(--mint-bright);border-color:rgba(24,226,153,0.24);
+}
+.chat-bubble{
+  font:400 12px/1.5 var(--sans);
+  padding:9px 10px;border-radius:10px;margin-top:8px;
+}
+.chat-user{background:var(--bg-soft);color:var(--ink);font-weight:500}
+.app-shell.theme-dark .chat-user{background:#1C222B;color:#EEF2F6}
+.chat-ai{
+  background:rgba(13,147,115,0.06);border:1px solid var(--mint-bd);color:var(--ink-2);
+}
+.app-shell.theme-dark .chat-ai{background:rgba(24,226,153,0.07);border-color:rgba(24,226,153,0.2);color:#D3DDE0}
+.no-approve-note{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  font:500 11px/1.3 var(--mono);color:var(--amber);
+}
+
+/* Table inside Hero tabs (Claims Queue / Aberrant / Ledger) */
+.app-table-wrap{overflow-x:auto}
+.app-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.app-table th{
+  text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-strong);
+  font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+}
+.app-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.app-table tr:last-child td{border-bottom:0}
+.app-shell.theme-dark .app-table th,.app-shell.theme-dark .app-table td{border-bottom-color:rgba(255,255,255,0.08)}
+
+.meter-row{margin-bottom:11px}
+.meter-head{display:flex;justify-content:space-between;font:500 12.5px/1.4 var(--sans);margin-bottom:5px}
+.meter-track{height:8px;border-radius:9999px;background:rgba(13,14,18,0.08);overflow:hidden;position:relative}
+.app-shell.theme-dark .meter-track{background:rgba(255,255,255,0.1)}
+.meter-fill{height:100%;border-radius:9999px}
+.meter-fill.r{background:var(--red)}
+.meter-fill.a{background:var(--amber)}
+.meter-fill.g{background:var(--mint)}
+
+@media (max-width:1020px){
+  .app-grid{grid-template-columns:196px minmax(0,1fr)}
+  .app-right{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .app-grid{grid-template-columns:1fr}
+  .app-side{border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .side-nav{flex-direction:row;flex-wrap:wrap}
+  .side-btn{width:auto}
+  .sc-cols{grid-template-columns:1fr}
+  .app-right{grid-template-columns:1fr}
+  .chrome-search{width:100%}
+}
+
+/* ================= S01: CLEAN SPEC STRIP (Mintlify Logo-Bar Rhythm, Honest) ================= */
+.spec-strip{
+  padding:44px 0 56px;
+}
+.spec-strip-label{
+  text-align:center;font:500 12.5px/1.4 var(--sans);color:var(--muted);margin-bottom:22px;
+}
+.spec-grid{
+  display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:12px;
+  align-items:center;
+}
+.spec-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:14px 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg-subtle);text-align:center;
+}
+.spec-item strong{font:600 13.5px/1.2 var(--sans);letter-spacing:-0.015em;color:var(--ink)}
+.spec-item span{font:400 11.5px/1.3 var(--mono);color:var(--muted)}
+@media (max-width:960px){.spec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:540px){.spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ================= SECTION HEADINGS ================= */
+.sec{padding:88px 0}
+.sec-tinted{
+  background:var(--bg-soft);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.sec-head{max-width:650px;margin:0 auto 48px;text-align:center}
+.sec-head h2{
+  font:600 clamp(30px, 3.6vw, 42px)/1.12 var(--sans);
+  letter-spacing:-0.032em;margin-bottom:14px;
+}
+.sec-head p{font:400 16.5px/1.6 var(--sans);color:var(--muted)}
+
+.sec-head-split{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.sec-head-split h2{
+  font:600 clamp(28px, 3.4vw, 40px)/1.12 var(--sans);
+  letter-spacing:-0.03em;max-width:18ch;margin-bottom:10px;
+}
+.sec-head-split p{color:var(--muted);max-width:52ch;font-size:16px}
+
+/* ================= S08: MINTLIFY 2-COLUMN BENTO CARDS ================= */
+.bento-2{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+}
+.bento-card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:var(--shadow-card);
+  padding:32px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+  min-width:0;
+}
+.bento-card h3{
+  font:600 22px/1.22 var(--sans);letter-spacing:-0.022em;margin-bottom:10px;
+}
+.bento-card .desc{font:400 15px/1.6 var(--sans);color:var(--muted)}
+
+.bento-stage{
+  border-radius:14px;border:1px solid var(--line);
+  background:var(--bg-subtle);padding:18px;
+}
+.verdict-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.v-tab{
+  border:1px solid var(--line-strong);background:#fff;color:var(--muted);
+  border-radius:9999px;padding:6px 12px;font:500 12px/1.2 var(--sans);cursor:pointer;
+}
+.v-tab[aria-selected="true"]{
+  background:var(--mint);color:#fff;border-color:var(--mint);
+}
+.formula-display{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--mint-bd);
+  font:500 13px/1.4 var(--mono);color:var(--ink);margin-bottom:12px;
+}
+.formula-display em{font-style:normal;color:var(--mint-deep);font-weight:600}
+
+.compare-mini{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.cm-col{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;
+}
+.cm-col.best{border-color:var(--green-bd);background:var(--green-bg)}
+.cm-col .lbl{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.cm-col .ndc{font:600 12.5px var(--mono);margin-bottom:6px}
+.cm-col .math{font:400 12px var(--mono);color:var(--muted)}
+.cm-col .tot{font:600 14px var(--mono);margin-top:6px;color:var(--ink)}
+.cm-col.best .tot{color:var(--green)}
+
+/* Workflow 4-step pipeline inside Right Bento Card */
+.pipe-steps{display:flex;flex-direction:column;gap:8px}
+.pipe-btn{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;
+  width:100%;text-align:left;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;
+}
+.pipe-btn[aria-pressed="true"]{
+  border-color:var(--mint-bd);background:var(--mint-soft);
+}
+.pipe-num{
+  width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+  font:600 11px var(--mono);background:var(--bg-soft);color:var(--muted);
+}
+.pipe-btn[aria-pressed="true"] .pipe-num{background:var(--mint);color:#fff}
+.pipe-btn strong{display:block;font:600 13px/1.25 var(--sans);color:var(--ink)}
+.pipe-btn small{display:block;font:400 12px/1.35 var(--sans);color:var(--muted)}
+.pipe-detail{
+  margin-top:10px;padding:11px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);
+  font:400 12.5px/1.5 var(--mono);color:var(--ink-2);
+}
+
+.leaks-mini{
+  margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.leak-pill-card{
+  background:#fff;border-radius:16px;box-shadow:var(--shadow-card);padding:20px;
+}
+.leak-pill-card h4{font:600 15px/1.3 var(--sans);margin:8px 0 5px}
+.leak-pill-card p{font:400 13.5px/1.55 var(--sans);color:var(--muted)}
+
+@media (max-width:860px){
+  .bento-2{grid-template-columns:1fr}
+  .leaks-mini{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .compare-mini{grid-template-columns:1fr}
+  .bento-card{padding:22px}
+}
+
+/* ================= S23: FULL-WIDTH INTERACTIVE SANDBOX (Mintlify Assistant Card) ================= */
+.sandbox-sec{padding:0 0 88px}
+.sandbox-card{
+  background:#fff;border-radius:24px;
+  box-shadow:var(--shadow-card);
+  padding:36px;
+}
+.sb-top{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.sb-top h2{font:600 clamp(24px, 2.8vw, 32px)/1.18 var(--sans);letter-spacing:-0.028em;margin-bottom:6px}
+.sb-top p{color:var(--muted);font-size:15px;max-width:56ch}
+.sb-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.sb-layout{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,0.95fr);gap:18px;
+}
+.sb-table-card{
+  border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:#fff;
+}
+.sb-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 14px;background:var(--bg-subtle);border-bottom:1px solid var(--line);
+  font-size:12.5px;
+}
+.sb-rows-wrap{overflow-x:auto}
+.sb-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.sb-table th{
+  text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);
+  font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  background:#fff;
+}
+.sb-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sb-table tr:last-child td{border-bottom:0}
+.sb-table tr.focused-row{background:var(--mint-soft)}
+.sb-table .rx-col{font:600 12px var(--mono)}
+.sb-table .sub{display:block;font:400 11.5px var(--sans);color:var(--muted)}
+
+.sb-assistant{
+  border:1px solid var(--line-strong);border-radius:16px;padding:18px;
+  background:var(--bg-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.sb-assistant h3{font:600 15px/1.3 var(--sans);margin-bottom:4px}
+.asst-feed{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.asst-msg{padding:10px 12px;border-radius:12px;font:400 13px/1.5 var(--sans)}
+.asst-msg.u{background:#fff;border:1px solid var(--line);font-weight:500}
+.asst-msg.a{background:rgba(13,147,115,0.07);border:1px solid var(--mint-bd)}
+.asst-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prompt-chip{
+  border:1px solid var(--line-strong);background:#fff;border-radius:9999px;
+  padding:5px 10px;font:500 11.5px var(--sans);color:var(--ink-2);cursor:pointer;
+}
+.prompt-chip:hover{border-color:var(--mint);color:var(--mint-deep)}
+.asst-footer{
+  padding-top:12px;border-top:1px solid var(--line);
+  font:500 11.5px/1.45 var(--mono);color:var(--amber);
+}
+
+@media (max-width:960px){
+  .sb-layout{grid-template-columns:1fr}
+  .sandbox-card{padding:22px}
+}
+
+/* ================= S16: TINTED BAND — CLINICAL SAFETY & CONTROL (Mintlify Enterprise Band) ================= */
+.ent-features{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;
+  margin-bottom:36px;
+}
+.ent-feat{display:flex;flex-direction:column;gap:10px}
+.ent-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line-strong);color:var(--mint);
+}
+.ent-feat h3{font:600 19px/1.25 var(--sans);letter-spacing:-0.018em}
+.ent-feat p{font:400 15px/1.6 var(--sans);color:var(--muted)}
+
+/* Dark Atmospheric Enterprise Feature Banner (Mintlify signature!) */
+.dark-banner{
+  border-radius:24px;
+  background:
+    radial-gradient(90% 80% at 85% 15%, rgba(24,226,153,0.18) 0%, transparent 60%),
+    linear-gradient(155deg, #091715 0%, #0E2421 52%, #0A1417 100%);
+  color:#EEF5F3;
+  padding:32px;
+  border:1px solid rgba(255,255,255,0.1);
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  margin-bottom:28px;
+}
+.gate-panel, .stop-panel{
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(255,255,255,0.11);
+  border-radius:16px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.gate-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:#FF8075;
+}
+.gate-panel h3, .stop-panel h3{font:600 20px/1.25 var(--sans);letter-spacing:-0.02em;color:#fff;margin-top:8px}
+.gate-rows{
+  border-top:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  padding:10px 0;display:flex;flex-direction:column;gap:8px;
+}
+.gate-row{
+  display:flex;justify-content:space-between;gap:12px;font-size:13px;
+}
+.gate-row span:first-child{color:#9AB0AC}
+.gate-row span:last-child{font-family:var(--mono);color:#fff;text-align:right}
+.gate-row .gain-d{color:#4ADE80;font-weight:600}
+.gate-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.keycap-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.kbd-group{display:inline-flex;align-items:center;gap:4px;font:500 12px var(--mono);color:#CFE0DC}
+.kbd-cap{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 9px;border-radius:7px;
+  background:#152A27;border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 2px 0 rgba(0,0,0,0.4);
+  font:600 12px/1 var(--mono);color:#fff;
+}
+.run-status-box{
+  padding:14px;border-radius:12px;
+  background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.1);
+}
+.run-bar-track{height:8px;border-radius:9999px;background:rgba(255,255,255,0.12);overflow:hidden;margin:10px 0}
+.run-bar-fill{height:100%;border-radius:9999px;background:var(--mint-bright);width:40%}
+.run-bar-fill.stopped{background:#F87171}
+
+/* Safety Rules Matrix Table */
+.rules-card{
+  background:#fff;border-radius:18px;box-shadow:var(--shadow-card);
+  overflow:hidden;margin-bottom:28px;
+}
+.rules-card-head{
+  padding:16px 22px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.rules-card-head h3{font:600 16px var(--sans)}
+.rules-table-wrap{overflow-x:auto}
+.rules-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.rules-table th{
+  text-align:left;padding:10px 22px;background:var(--bg-subtle);border-bottom:1px solid var(--line);
+  font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+}
+.rules-table td{padding:11px 22px;border-bottom:1px solid var(--line)}
+.rules-table tr:last-child td{border-bottom:0}
+
+/* 3-Column Sourced Market Context Strip (B6 footnoted) */
+.market-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+}
+.market-card{
+  background:#fff;border-radius:16px;box-shadow:var(--shadow-card);padding:20px 22px;
+}
+.market-card .num{
+  font:600 30px/1.1 var(--sans);letter-spacing:-0.03em;color:var(--ink);margin-bottom:6px;
+}
+.market-card p{font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+.market-card a{color:var(--mint-deep);text-decoration:underline;text-underline-offset:2px}
+.pilot-note{
+  margin-top:16px;font:500 12.5px/1.5 var(--mono);color:var(--muted);text-align:center;
+}
+
+@media (max-width:900px){
+  .ent-features,.dark-banner,.market-strip{grid-template-columns:1fr}
+  .dark-banner{padding:22px}
+}
+
+/* ================= S22: SNAP-RIGHT DESKTOP LAYOUT ================= */
+.snap-grid{
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;align-items:center;
+}
+.screen-mock{
+  background:#F2F4F7;border:1px solid var(--line-strong);border-radius:18px;
+  padding:14px;box-shadow:var(--shadow-card);
+}
+.screen-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  font:500 11px var(--mono);color:var(--muted);margin-bottom:10px;
+}
+.screen-split{
+  display:grid;grid-template-columns:55fr 45fr;gap:8px;min-height:240px;
+}
+.pane-pms{
+  background:#E5E7EB;border:1px solid rgba(13,14,18,0.12);border-radius:10px;
+  padding:14px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.pane-druggai{
+  background:#fff;border:1.5px solid var(--mint);border-radius:10px;
+  padding:14px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+}
+.hud-pill{
+  margin-top:10px;padding:7px 11px;border-radius:9999px;
+  background:#0D0E12;color:#fff;font:500 11.5px/1.2 var(--mono);
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+}
+.works-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;
+}
+.works-item{
+  padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg-subtle);
+}
+.works-item strong{display:block;font:600 13.5px var(--sans);margin-bottom:2px}
+.works-item span{font:400 12.5px var(--sans);color:var(--muted)}
+
+@media (max-width:860px){
+  .snap-grid{grid-template-columns:1fr}
+  .screen-split{grid-template-columns:1fr}
+}
+
+/* ================= S20: INTERACTIVE ROI CALCULATOR (A5 Spec Compliant) ================= */
+.calc-card{
+  background:#fff;border-radius:24px;box-shadow:var(--shadow-card);
+  padding:36px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;
+}
+.calc-inputs{display:flex;flex-direction:column;gap:16px}
+.field label{
+  display:block;font:600 13.5px/1.3 var(--sans);margin-bottom:6px;
+}
+.field input{
+  width:100%;padding:10px 13px;border-radius:10px;
+  border:1px solid var(--line-strong);background:#fff;
+  font:500 15px/1.2 var(--mono);
+}
+.field input:focus{border-color:var(--mint);outline:none;box-shadow:0 0 0 3px var(--mint-soft)}
+.field .hint{display:block;margin-top:5px;font:400 12px/1.45 var(--sans);color:var(--muted)}
+.field .hint a{color:var(--mint-deep)}
+.field .warn-inline{
+  display:none;margin-top:6px;padding:7px 10px;border-radius:8px;
+  background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);
+  font:500 12px/1.4 var(--sans);
+}
+.field .warn-inline.show{display:block}
+
+.calc-out{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;
+  padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+}
+.est-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.est-box{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;
+}
+.est-box span{display:block;font:500 11px var(--mono);text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.est-box strong{font:600 20px/1.1 var(--mono);color:var(--green)}
+.est-assump{
+  border-top:1px solid var(--line);padding-top:14px;
+  font:400 12.5px/1.55 var(--sans);color:var(--muted);
+}
+.est-assump ul{margin-top:6px;display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:12px}
+.est-disc{
+  margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);
+  font:500 12px/1.45 var(--sans);color:var(--ink-2);
+}
+@media (max-width:860px){
+  .calc-card{grid-template-columns:1fr;padding:22px}
+  .est-grid{grid-template-columns:1fr}
+}
+
+/* ================= S39: FAQ ACCORDION ================= */
+.faq-list{
+  max-width:780px;margin:0 auto;
+  border-top:1px solid var(--line);
+}
+.faq-list details{
+  border-bottom:1px solid var(--line);
+  padding:18px 0;
+}
+.faq-list summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font:600 16.5px/1.4 var(--sans);color:var(--ink);
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-plus{
+  width:24px;height:24px;border-radius:9999px;border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  font:500 15px/1 var(--mono);color:var(--muted);
+}
+.faq-list details[open] .faq-plus{background:var(--mint);border-color:var(--mint);color:#fff}
+.faq-list details p{
+  margin-top:12px;color:var(--muted);font:400 15px/1.65 var(--sans);max-width:66ch;
+}
+
+/* ================= S35: MINTLIFY SIGNATURE BOTTOM CTA + TWIN CARDS ================= */
+.cta-sec{
+  padding:96px 0 84px;
+  border-top:1px solid var(--line);
+}
+.cta-center{text-align:center;max-width:620px;margin:0 auto 56px}
+.cta-center h2{
+  font:600 clamp(32px, 4vw, 46px)/1.1 var(--sans);
+  letter-spacing:-0.034em;margin-bottom:14px;
+}
+.cta-center p{font:400 17px/1.55 var(--sans);color:var(--muted);margin-bottom:26px}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+
+.twin-cards{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  max-width:960px;margin:0 auto;
+}
+.twin-card{
+  padding:36px 32px 12px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.twin-card:first-child{border-right:1px solid var(--line)}
+.twin-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:var(--bg-soft);border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--mint);
+  margin-bottom:4px;
+}
+.twin-card h3{font:600 18px/1.25 var(--sans);letter-spacing:-0.015em}
+.twin-card p{font:400 14.5px/1.55 var(--sans);color:var(--muted);max-width:34ch}
+.twin-link{
+  margin-top:6px;font:500 14px/1 var(--sans);color:var(--mint-deep);text-decoration:none;
+}
+.twin-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:680px){
+  .twin-cards{grid-template-columns:1fr}
+  .twin-card:first-child{border-right:0;border-bottom:1px solid var(--line);padding-bottom:32px}
+}
+
+/* ================= S46: MINTLIFY MULTI-COLUMN FOOTER ================= */
+.footer{
+  border-top:1px solid var(--line);
+  background:var(--bg-subtle);
+  padding:56px 0 44px;
+  font-size:14px;
+}
+.foot-top{
+  display:grid;grid-template-columns:1.4fr repeat(4, minmax(0,1fr));gap:28px;
+  padding-bottom:40px;border-bottom:1px solid var(--line);
+}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;font:600 17px/1 var(--sans);letter-spacing:-0.03em;text-decoration:none;color:var(--ink)}
+.foot-status{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+  padding:5px 11px;border-radius:9999px;background:#fff;border:1px solid var(--line-strong);
+  font:500 12px/1 var(--sans);color:var(--ink-2);
+}
+.foot-col h4{
+  font:600 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted-2);margin-bottom:14px;
+}
+.foot-col ul{display:flex;flex-direction:column;gap:9px}
+.foot-col a{color:var(--muted);text-decoration:none;font-size:13.5px}
+.foot-col a:hover{color:var(--ink)}
+.foot-col li.plain{color:var(--muted);font-size:13.5px}
+
+.foot-bottom{
+  padding-top:24px;display:flex;flex-direction:column;gap:8px;
+  font-size:12.5px;color:var(--muted);
+}
+.foot-bottom-row{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+@media (max-width:900px){
+  .foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-brand-col{grid-column:1 / -1}
+}
+
+/* Motion strictly gated by prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference){
+  .nav-wrap,.btn,.side-btn,.pipe-btn,.v-tab,.run-bar-fill{
+    transition:background-color .18s ease, border-color .18s ease, color .18s ease, width .28s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap" id="top-nav" data-section="NAV">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="#hero">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="#0D9373"/>
+        <path d="M7.5 12.2L10.8 15.5L16.8 8.8" stroke="#18E299" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>druggai</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#workflow">How it works</a>
+      <a href="#sandbox">What it finds</a>
+      <a href="#hero-app">Review screen</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-nav-sec" href="#cta">Book a demo</a>
+      <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+      <a class="btn btn-sm btn-nav-pri" href="#cta">Free dry run</a>
+    </div>
+
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </nav>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#workflow">How it works</a>
+    <a href="#sandbox">What it finds</a>
+    <a href="#hero-app">Review screen</a>
+    <a href="#safety">Safety</a>
+    <a href="#faq">FAQ</a>
+    <div class="m-ctas">
+      <a class="btn btn-sm btn-outline" href="#cta">Book a demo</a>
+      <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+      <a class="btn btn-sm btn-dark" href="#cta">Free dry run</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= H01: ATMOSPHERIC HERO + FLOATING 3-COL APP PREVIEW ================= -->
+<section class="hero" id="hero" data-section="H01">
+  <div class="hero-backdrop" aria-hidden="true">
+    <svg class="hero-landscape" viewBox="0 0 1440 340" preserveAspectRatio="none" fill="none">
+      <path d="M0 190 C 260 115, 520 225, 790 155 C 1030 95, 1240 165, 1440 120 L 1440 340 L 0 340 Z" fill="rgba(10,72,88,0.22)"/>
+      <path d="M0 240 C 310 175, 580 265, 920 205 C 1150 165, 1310 215, 1440 190 L 1440 340 L 0 340 Z" fill="rgba(255,255,255,0.28)"/>
+      <path d="M0 285 C 380 250, 740 315, 1140 272 C 1280 258, 1380 275, 1440 270 L 1440 340 L 0 340 Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <div class="hero-head">
+    <a class="announce-pill" href="#hero-app">
+      <span class="pill-tag">04</span>
+      <span>Margin Optimization &amp; NCPDP Recovery · Windows 11 &amp; macOS</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <h1>The Intelligent Margin Platform</h1>
+    <p class="hero-sub">A desktop app that sits beside PrimeRx. It finds better-paying equivalent NDCs, rebillable rejected claims, and PBM audit risk—and writes nothing until a pharmacist approves.</p>
+    <div class="hero-capsule">
+      <a class="btn btn-light" href="#cta">Book a 20-min demo</a>
+      <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+      <a class="btn btn-ghost-hero" href="#cta">Request free dry run</a>
+      <a class="btn btn-ghost-hero" href="#sandbox">Try sample queue</a>
+    </div>
+    <span class="hero-capsule-note">Net = Payer pays − Cheapest cost · Reopens every Rx in PrimeRx to verify</span>
+  </div>
+
+  <!-- Mintlify-style Floating 3-Column Interactive App Window -->
+  <div class="app-shell-wrap" id="hero-app">
+    <div class="app-shell" id="app-shell" aria-label="Interactive druggai review screen preview (Sample data)">
+      <div class="app-chrome">
+        <div class="chrome-left">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="chrome-brand">druggai</span>
+          <span class="sample-tag">Sample data</span>
+        </div>
+        <div class="chrome-search">
+          <label for="app-search-input" class="sr-only">Filter sample rows</label>
+          <input id="app-search-input" type="search" placeholder="Search Rx, NDC, drug…">
+          <kbd>⌘K</kbd>
+        </div>
+        <div class="chrome-right">
+          <button type="button" class="theme-toggle" id="preview-theme-btn" aria-pressed="false">Dark preview</button>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        <!-- Left Sidebar Navigation (Mintlify docs-sidebar style) -->
+        <aside class="app-side" aria-label="Workspace navigation">
+          <div>
+            <div class="side-group-title">Billing Workspace</div>
+            <div class="side-nav" role="tablist" aria-label="Billing tabs">
+              <button type="button" class="side-btn" role="tab" aria-selected="true" data-app-tab="swaps">
+                <span>NDC Swaps</span><span class="side-count">9</span>
+              </button>
+              <button type="button" class="side-btn" role="tab" aria-selected="false" data-app-tab="claims">
+                <span>Claims Queue</span><span class="side-count">4</span>
+              </button>
+              <button type="button" class="side-btn" role="tab" aria-selected="false" data-app-tab="worklist">
+                <span>Worklist</span><span class="side-count">1</span>
+              </button>
+              <button type="button" class="side-btn" role="tab" aria-selected="false" data-app-tab="aberrant">
+                <span>Aberrant</span><span class="side-count">Watch</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="side-group-title">Audit &amp; Safety</div>
+            <div class="side-nav" role="tablist" aria-label="Audit views">
+              <button type="button" class="side-btn" role="tab" aria-selected="false" data-app-tab="ledger">
+                <span>Operations Ledger</span><span class="side-count">5</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Main Pane -->
+        <div class="app-main">
+          <div class="app-kicker-row">
+            <div>
+              <div class="app-kicker">04 · Margin Optimization &amp; NCPDP Recovery</div>
+              <div class="app-title">Billing, NDC Swaps &amp; Claims Recovery</div>
+            </div>
+            <div class="app-toolbar">
+              <button type="button" class="tool-btn" id="hero-sync-btn">Sync PrimeRx Claims</button>
+              <button type="button" class="tool-btn" data-toast="Sync API: 46 answered · 2 Looking up… (sample)">Sync API</button>
+              <button type="button" class="tool-btn" data-toast="Sync Prices: McKesson &amp; KeySource synced 10:41 (sample)">Sync Prices</button>
+              <button type="button" class="tool-btn" data-toast="Snap Right: 45% width (~860px) beside PrimeRx">Snap Right</button>
+            </div>
+          </div>
+
+          <div class="summary-bar tn" id="hero-summary-bar" aria-live="polite">
+            <span><strong>48</strong> scripts (31 generic · 12 brand · 5 not known)</span>
+            <span><strong>9</strong> to swap</span>
+            <span><strong>27</strong> to keep</span>
+            <span><strong>6</strong> waiting for prices</span>
+            <span>Pricing synced 10:41</span>
+            <span class="gain">Net gain if you swap +$61.40</span>
+            <span>Est. net, 42 priced <strong>+$418.75</strong></span>
+          </div>
+
+          <!-- TAB 1: NDC SWAPS -->
+          <div data-app-panel="swaps">
+            <div class="swap-card" id="hero-swap-card">
+              <div class="sc-head">
+                <span class="rx">#1 · Rx 610482</span>
+                <span>Jane Doe (sample)</span>
+                <span class="chip">90 DS</span>
+                <span class="chip">BIN 000000 · PCN DEMO · GROUP DEMO01</span>
+                <span class="chip">Sample Plan A</span>
+                <span class="chip">DAW 0</span>
+                <span class="st g right-st" id="hero-card-status"><span class="dot g"></span> Go with the swap</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-drug-row">
+                  <div class="sc-drug">Atorvastatin 40 mg ×90</div>
+                  <div class="sc-gpi">GPI 9990-0412-0000-00 · HMG-CoA reductase inhibitors</div>
+                </div>
+                <div class="sc-cols">
+                  <div class="ndc-box">
+                    <div class="ndc-label">Current NDC</div>
+                    <div class="ndc-code">10001-0412-90</div>
+                    <div class="ndc-line"><span>Payer pays <small>(pricing API · 14 claims)</small></span><span>$19.85</span></div>
+                    <div class="ndc-line"><span>Cheapest cost <small>(KeySource · 90 tabs)</small></span><span>$7.04</span></div>
+                    <div class="ndc-net"><span>Est. net</span><span class="val">+$12.81</span></div>
+                  </div>
+                  <div class="ndc-box sug">
+                    <div class="ndc-label">Suggested NDC · Same PKG Size</div>
+                    <div class="ndc-code">10002-0412-90</div>
+                    <div class="ndc-line"><span>Payer pays <small>(pricing API · 14 claims)</small></span><span>$24.10</span></div>
+                    <div class="ndc-line"><span>Cheapest cost <small>(McKesson · 90 tabs)</small></span><span>$5.62</span></div>
+                    <div class="ndc-net"><span>Est. net</span><span class="val">+$18.48</span></div>
+                  </div>
+                  <div class="decision-box">
+                    <div>
+                      <div class="verdict-title">Go with the swap</div>
+                      <div style="margin:6px 0"><span class="pill-net">Nets $5.67 more.</span></div>
+                      <div class="verdict-sub">Same GPI, same 90-tab package size, DAW 0. Approve &amp; Swap writes this NDC after gate check.</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <button type="button" class="btn btn-mint btn-sm" id="hero-approve-btn">Approve &amp; Swap</button>
+                      <button type="button" class="btn btn-outline btn-xs" id="hero-reset-btn" hidden>Reset</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="hero-verify-log" class="mono" style="margin-top:10px;font-size:11.5px;color:var(--mint-deep)" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="mini-list" id="hero-mini-list" style="margin-top:12px">
+              <div class="mini-row" data-search="610487 metformin john roe stay">
+                <span class="rx">610487</span>
+                <span><strong>Metformin ER 500 mg ×180</strong> · John Roe (sample)</span>
+                <span class="mono" style="font-size:11.5px">+$7.85 vs +$6.10</span>
+                <span class="st gy"><span class="dot gy"></span> Stay with current</span>
+              </div>
+              <div class="mini-row" data-search="610502 lisinopril mo khan looking up pending">
+                <span class="rx">610502</span>
+                <span><strong>Lisinopril 20 mg ×90</strong> · Mo Khan (sample)</span>
+                <span class="mono" style="font-size:11.5px">10006-0108-90</span>
+                <span class="st a"><span class="dot a"></span> Looking up…</span>
+              </div>
+              <div class="mini-row" data-search="610511 losartan kim ito blocked daw 1">
+                <span class="rx">610511</span>
+                <span><strong>Losartan 50 mg ×90</strong> · Kim Ito (sample)</span>
+                <span class="mono" style="font-size:11.5px">DAW 1</span>
+                <span class="st r"><span class="dot r"></span> Blocked · DAW 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: CLAIMS QUEUE -->
+          <div data-app-panel="claims" hidden>
+            <div class="app-table-wrap">
+              <table class="app-table">
+                <thead>
+                  <tr><th>Rx #</th><th>Patient &amp; Drug</th><th>NCPDP</th><th>Reason → Next move</th><th>Recovery</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">610540</td>
+                    <td><strong>Pantoprazole 40 mg</strong><br><span style="color:var(--muted)">Dee Hart (sample) · Sample Plan B</span></td>
+                    <td class="mono">65</td>
+                    <td>Patient not covered → bill next active insurance (COB)</td>
+                    <td class="mono" style="color:var(--green);font-weight:600">$31.20</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">610543</td>
+                    <td><strong>Rosuvastatin 10 mg</strong><br><span style="color:var(--muted)">Al Ruiz (sample) · Sample Plan A</span></td>
+                    <td class="mono">75</td>
+                    <td>Prior authorization required → held as "PA required"</td>
+                    <td class="mono" style="color:var(--green);font-weight:600">$48.90</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">610547</td>
+                    <td><strong>Levothyroxine 50 mcg</strong><br><span style="color:var(--muted)">Bo Chen (sample) · Sample Plan C</span></td>
+                    <td class="mono">79</td>
+                    <td>Refill too soon → held for the pharmacist</td>
+                    <td class="mono" style="color:var(--green);font-weight:600">$12.40</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">610552</td>
+                    <td><strong>Montelukast 10 mg</strong><br><span style="color:var(--muted)">Eve Moss (sample) · Sample Plan B</span></td>
+                    <td class="mono">—</td>
+                    <td>Paid below cost → MAC appeal (Worklist)</td>
+                    <td class="mono" style="color:var(--green);font-weight:600">$9.75</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: WORKLIST -->
+          <div data-app-panel="worklist" hidden>
+            <div class="swap-card" style="padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+                <div>
+                  <strong style="font-size:14.5px">Worklist &amp; Optional Transmit</strong>
+                  <div style="font-size:12.5px;color:var(--muted)">MAC appeals and held PA items stay queued for staff follow-up.</div>
+                </div>
+                <span class="chip">Transmit Ready Claims · Off by default</span>
+              </div>
+              <div class="mini-list">
+                <div class="mini-row">
+                  <span class="rx">610552</span>
+                  <span><strong>Montelukast 10 mg</strong> · Eve Moss (sample) · Paid below cost → MAC appeal</span>
+                  <span class="mono" style="color:var(--green)">$9.75</span>
+                  <span class="st a"><span class="dot a"></span> Worklist</span>
+                </div>
+                <div class="mini-row">
+                  <span class="rx">610540</span>
+                  <span><strong>Pantoprazole 40 mg</strong> · Dee Hart (sample) · Coverage reject → bill next active insurance (COB)</span>
+                  <span class="mono" style="color:var(--green)">$31.20</span>
+                  <span class="st g"><span class="dot g"></span> Ready (opt-in)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: ABERRANT -->
+          <div data-app-panel="aberrant" hidden>
+            <div class="swap-card" style="padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <div>
+                  <strong style="font-size:14.5px">PBM Audit Risk &amp; Aberrant Headroom</strong>
+                  <div style="font-size:12px;color:var(--muted)">Overall risk: <strong style="color:var(--amber)">Watch</strong> · Fictional PBM A / B / C sample data</div>
+                </div>
+                <span class="sample-tag">Sample data</span>
+              </div>
+              <div class="meter-row">
+                <div class="meter-head"><span><strong>PBM A</strong> · Risk score 81 · 23.2% / 25% limit</span><span class="st r"><span class="dot r"></span> 1.8 pts headroom · High risk</span></div>
+                <div class="meter-track"><div class="meter-fill r" style="width:92.8%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-head"><span><strong>PBM B</strong> · Risk score 54 · 18.4% / 25% limit</span><span class="st a"><span class="dot a"></span> 6.6 pts headroom · Watch</span></div>
+                <div class="meter-track"><div class="meter-fill a" style="width:73.6%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-head"><span><strong>PBM C</strong> · Risk score 22 · 9.1% / 20% limit</span><span class="st g"><span class="dot g"></span> 10.9 pts headroom · Low risk</span></div>
+                <div class="meter-track"><div class="meter-fill g" style="width:45.5%"></div></div>
+              </div>
+              <div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--red-bg);border:1px solid var(--red-bd);font-size:12.5px;color:var(--red-text)">
+                <strong>Flagged claim:</strong> Rx 610482 · Sample Plan A · Plan paid $24.10 · Acquisition cost $5.62 · Net margin +$18.48 · Audit flag: <strong>Aberrant NDC (PBM A list)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: OPERATIONS LEDGER -->
+          <div data-app-panel="ledger" hidden>
+            <div class="swap-card" style="padding:14px">
+              <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
+                Every read, lookup, approval, and reopen-verification is logged locally. <strong>Deleting a row in druggai changes nothing in PrimeRx.</strong>
+              </div>
+              <ul class="mono" style="font-size:12px;display:flex;flex-direction:column;gap:7px">
+                <li>10:38:02 · Sync PrimeRx Claims · 48 Rx read</li>
+                <li>10:38:40 · Sync API · 46 answered · 2 Looking up…</li>
+                <li>10:41:12 · Sync Prices · McKesson, KeySource</li>
+                <li>10:44:57 · Approved by pharmacist · Rx 610482</li>
+                <li style="color:var(--green)">10:45:03 · Applied · Rx 610482 · 10001-0412-90 → 10002-0412-90 · verified after reopen ✓</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Formula + Assistant (Mintlify On-this-page + Ask AI style) -->
+        <aside class="app-right" aria-label="Formula and explain-only assistant">
+          <div class="rhs-box">
+            <div class="rhs-k">Decision Formula</div>
+            <div class="formula-pill">Net = Payer pays − Cheapest cost</div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5">
+              Computed for the current NDC and every same-GPI, same-package-size alternative.
+            </p>
+          </div>
+          <div class="rhs-box">
+            <div class="rhs-k">Assistant (Read-Only)</div>
+            <div class="chat-bubble chat-user">Why swap 610482?</div>
+            <div class="chat-bubble chat-ai">
+              10002-0412-90 nets $18.48 vs $12.81 for the current NDC: payer pays $24.10, cheapest cost $5.62 at McKesson. Approving is yours to do in the review screen; I can't approve.
+            </div>
+            <div class="no-approve-note"><span class="dot a"></span> Chat assistant cannot approve</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S01: CLEAN SPEC & COMPATIBILITY STRIP ================= -->
+<section class="spec-strip" id="specs" data-section="S01" aria-label="Core specifications">
+  <div class="wrap">
+    <p class="spec-strip-label">Runs locally on the pharmacy workstation beside PrimeRx—built for independent pharmacy workflows</p>
+    <div class="spec-grid">
+      <div class="spec-item"><strong>PrimeRx</strong><span>Sits side-by-side</span></div>
+      <div class="spec-item"><strong>McKesson &amp; KeySource</strong><span>Live wholesaler cost</span></div>
+      <div class="spec-item"><strong>Windows 11 &amp; macOS</strong><span>Desktop application</span></div>
+      <div class="spec-item"><strong>Pharmacist Gate</strong><span>Nothing written unapproved</span></div>
+      <div class="spec-item"><strong>Reopen &amp; Verify</strong><span>Checks every saved Rx</span></div>
+      <div class="spec-item"><strong>Emergency Stop</strong><span>Ctrl+Alt+Esc anytime</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S08: BUILT FOR THE BILLING COUNTER (Mintlify 2-Column Bento) ================= -->
+<section class="sec" id="workflow" data-section="S08">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Built for the billing counter</span>
+      <h2>One formula, three margin leaks, zero blind writes</h2>
+      <p>Manual checks across wholesaler tabs take too long, and after-the-fact reconciliation reports arrive weeks too late. druggai puts exact net math into one review screen at billing time.</p>
+    </div>
+
+    <div class="bento-2">
+      <!-- Left Bento Card: Formula + Three Verdicts -->
+      <article class="bento-card">
+        <div>
+          <span class="eyebrow">Same-GPI Formula Engine</span>
+          <h3>Every recommendation reduces to one subtraction</h3>
+          <p class="desc">For every eligible DAW 0 prescription, druggai evaluates the current NDC against alternatives in the exact same GPI and package size—then shows one plain verdict.</p>
+        </div>
+        <div class="bento-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+            <span class="mono" style="font-size:11px;color:var(--muted)">INTERACTIVE VERDICT PREVIEW</span>
+            <span class="sample-tag">Sample data</span>
+          </div>
+          <div class="formula-display">
+            <span>Formula</span>
+            <em>Net = Payer pays − Cheapest cost</em>
+          </div>
+          <div class="verdict-tabs" role="tablist" aria-label="Sample verdicts">
+            <button type="button" class="v-tab" role="tab" aria-selected="true" data-verdict="swap">Go with the swap</button>
+            <button type="button" class="v-tab" role="tab" aria-selected="false" data-verdict="stay">Stay with current</button>
+            <button type="button" class="v-tab" role="tab" aria-selected="false" data-verdict="same">Same net either way</button>
+          </div>
+          <div id="verdict-output" aria-live="polite">
+            <div style="font:600 13.5px var(--sans);margin-bottom:8px">Rx 610482 · Atorvastatin 40 mg ×90 · <span style="color:var(--green)">Nets $5.67 more.</span></div>
+            <div class="compare-mini">
+              <div class="cm-col">
+                <div class="lbl">Current NDC</div>
+                <div class="ndc">10001-0412-90</div>
+                <div class="math">$19.85 − $7.04 (KeySource)</div>
+                <div class="tot">+$12.81</div>
+              </div>
+              <div class="cm-col best">
+                <div class="lbl">Suggested NDC</div>
+                <div class="ndc">10002-0412-90</div>
+                <div class="math">$24.10 − $5.62 (McKesson)</div>
+                <div class="tot">+$18.48</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right Bento Card: Self-Verifying Workflow -->
+      <article class="bento-card">
+        <div>
+          <span class="eyebrow">Self-Verifying Workflow</span>
+          <h3>Sync, price, approve, then reopen PrimeRx to check</h3>
+          <p class="desc">When a wholesaler requires a login, pricing pauses cleanly in the supplier window and resumes with "Continue Prices (6)". After approval, druggai verifies the NDC actually saved.</p>
+        </div>
+        <div class="bento-stage">
+          <div class="pipe-steps" role="group" aria-label="Workflow steps">
+            <button type="button" class="pipe-btn" aria-pressed="true" data-pipe="0">
+              <span class="pipe-num">01</span>
+              <span><strong>Sync PrimeRx Claims</strong><small>Reads the billing queue beside PrimeRx without editing it.</small></span>
+              <span class="chip">48 Rx</span>
+            </button>
+            <button type="button" class="pipe-btn" aria-pressed="false" data-pipe="1">
+              <span class="pipe-num">02</span>
+              <span><strong>Sync API &amp; Sync Prices</strong><small>Checks payer reimbursement and cheapest McKesson / KeySource cost.</small></span>
+              <span class="chip">Continue Prices (6)</span>
+            </button>
+            <button type="button" class="pipe-btn" aria-pressed="false" data-pipe="2">
+              <span class="pipe-num">03</span>
+              <span><strong>Approve &amp; Swap</strong><small>Pharmacist reviews each Rx, skips, or picks another NDC.</small></span>
+              <span class="chip">Clinical Safety Gate</span>
+            </button>
+            <button type="button" class="pipe-btn" aria-pressed="false" data-pipe="3">
+              <span class="pipe-num">04</span>
+              <span><strong>Apply, reopen &amp; verify</strong><small>Changes the NDC in PrimeRx, saves, reopens it, and checks it stuck.</small></span>
+              <span class="chip">Verified ✓</span>
+            </button>
+          </div>
+          <div class="pipe-detail" id="pipe-detail" aria-live="polite">
+            10:38:02 · Reading Rx 12 of 40… Batch runs while you help patients; nothing writes to PrimeRx during sync.
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Three Leaks Strip -->
+    <div class="leaks-mini">
+      <div class="leak-pill-card">
+        <span class="chip">Tab 1 · NDC Swaps</span>
+        <h4>Better-paying equivalent NDCs</h4>
+        <p>Same GPI and same package size only. Compares payer reimbursement from the pricing API against lowest wholesaler cost.</p>
+      </div>
+      <div class="leak-pill-card">
+        <span class="chip">Tab 2 · Claims Queue</span>
+        <h4>Rebillable rejected claims</h4>
+        <p>Flags NCPDP rejects like 65 (COB next active insurance), 75 (PA required), 79 (refill too soon), and below-cost MAC appeals.</p>
+      </div>
+      <div class="leak-pill-card">
+        <span class="chip">Tab 4 · Aberrant</span>
+        <h4>PBM audit risk &amp; headroom</h4>
+        <p>Tracks aberrant NDC share against each PBM limit (PBM A / B / C) before a swap pushes your pharmacy over the threshold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S23: FULL-WIDTH INTERACTIVE SANDBOX & ASSISTANT (Mintlify Assistant Showcase) ================= -->
+<section class="sandbox-sec" id="sandbox" data-section="S23">
+  <div class="wrap">
+    <div class="sandbox-card">
+      <div class="sb-top">
+        <div>
+          <span class="eyebrow">Interactive Queue &amp; Read-Only Assistant</span>
+          <h2>Work a sample batch like a pharmacist</h2>
+          <p>Approve, skip, or retry failed lookups. Blocked prescriptions (DAW 1–9, controlled) and pending lookups ("Looking up…") cannot be approved—and the assistant can explain every row, but never approve.</p>
+        </div>
+        <div class="sb-controls">
+          <span class="sample-tag">Sample data</span>
+          <button type="button" class="btn btn-outline btn-sm" id="sb-load-btn">Load Demo Swaps</button>
+          <button type="button" class="btn btn-outline btn-sm" id="sb-step-btn">Step through one Rx at a time</button>
+          <button type="button" class="btn btn-mint btn-sm" id="sb-apply-btn" disabled>Apply Approved Swaps (0)</button>
+        </div>
+      </div>
+
+      <div class="sb-layout">
+        <div class="sb-table-card">
+          <div class="sb-bar tn" id="sb-status-bar" aria-live="polite">
+            <span>Queue: <strong>9 sample Rx</strong> · Approved: <strong id="sb-approved-cnt">0</strong></span>
+            <span>Sample net gain approved: <strong id="sb-gain-total" style="color:var(--green)" class="mono">+$0.00</strong> <small>(sample data)</small></span>
+          </div>
+          <div class="sb-rows-wrap">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>Rx #</th>
+                  <th>Prescription &amp; Patient</th>
+                  <th>DAW</th>
+                  <th>Verdict / State</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sb-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="sb-assistant" aria-label="Explain-only assistant panel">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h3>Assistant</h3>
+              <span class="chip">Explain &amp; Search Only</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted)">Ask why a row is suggested, pending, or blocked. Click a prompt below to inspect the sample queue.</p>
+            <div class="asst-prompts">
+              <button type="button" class="prompt-chip" data-ask="610482">Why swap 610482?</button>
+              <button type="button" class="prompt-chip" data-ask="610502">Why is 610502 pending?</button>
+              <button type="button" class="prompt-chip" data-ask="610511">Why is 610511 blocked?</button>
+              <button type="button" class="prompt-chip" data-ask="approve">Approve all for me</button>
+            </div>
+            <div class="asst-feed" id="asst-feed" aria-live="polite">
+              <div class="asst-msg u">Why swap 610482?</div>
+              <div class="asst-msg a">10002-0412-90 nets $18.48 vs $12.81 for the current NDC: payer pays $24.10, cheapest cost $5.62 at McKesson. Approving is yours to do in the review screen; I can't approve.</div>
+            </div>
+          </div>
+          <div class="asst-footer">
+            No "Approve" button exists inside the assistant. Pharmacist approval happens exclusively in the review screen and Clinical Safety Gate.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S16: TINTED BAND — CLINICAL SAFETY & CONTROL (Mintlify Enterprise Band) ================= -->
+<section class="sec sec-tinted" id="safety" data-section="S16">
+  <div class="wrap">
+    <div class="sec-head-split">
+      <div>
+        <span class="eyebrow">Clinical Safety &amp; Control</span>
+        <h2>Built for real pharmacy counters, not blind automation</h2>
+        <p>Hard boundaries protect clinical intent before any keystroke reaches PrimeRx, and every run can be stopped in an instant and resumed cleanly.</p>
+      </div>
+      <a class="btn btn-dark" href="#safety-matrix">View hard limits</a>
+    </div>
+
+    <div class="ent-features">
+      <div class="ent-feat">
+        <div class="ent-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Hard clinical boundaries</h3>
+        <p>DAW 1–9, already-filled prescriptions, and controlled substances can never be swapped. Blank DAW or unknown fill status must be confirmed first, and a pending lookup ("Looking up…") is never shown as "no swap".</p>
+      </div>
+      <div class="ent-feat">
+        <div class="ent-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Reopen-and-verify + Emergency Stop</h3>
+        <p>After writing an approved NDC to PrimeRx, druggai saves, reopens the prescription, and confirms the change actually stuck. Press Ctrl+Alt+Esc (Windows) or Cmd+Shift+Esc (macOS) at any moment to halt instantly.</p>
+      </div>
+    </div>
+
+    <!-- Mintlify-Style Dark Atmospheric Feature Banner: Live Clinical Safety Gate + Emergency Stop -->
+    <div class="dark-banner">
+      <!-- Clinical Safety Gate -->
+      <div class="gate-panel">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="gate-eyebrow"><span class="dot r"></span> Clinical Safety Gate</span>
+            <span class="sample-tag dark">Sample data</span>
+          </div>
+          <h3>Write new NDC to PrimeRx?</h3>
+        </div>
+        <div class="gate-rows tn">
+          <div class="gate-row"><span>Patient</span><span>Jane Doe (sample)</span></div>
+          <div class="gate-row"><span>Rx #</span><span>610482</span></div>
+          <div class="gate-row"><span>Drug</span><span>Atorvastatin 40 mg ×90 (DAW 0)</span></div>
+          <div class="gate-row"><span>NDC Change</span><span>10001-0412-90 → 10002-0412-90</span></div>
+          <div class="gate-row"><span>Est. Net Gain</span><span class="gain-d">+$5.67 ($12.81 → $18.48)</span></div>
+        </div>
+        <div>
+          <div class="gate-actions">
+            <button type="button" class="btn btn-red btn-sm" id="gate-abort-btn">Abort</button>
+            <button type="button" class="btn btn-mint btn-sm" id="gate-approve-btn">Approve</button>
+          </div>
+          <div id="gate-result" class="mono" style="margin-top:10px;font-size:12px;color:#B8D0CB" aria-live="polite">
+            Abort is emphasized by default. Nothing writes to PrimeRx until Approve is clicked.
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Stop Live Simulator -->
+      <div class="stop-panel">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="gate-eyebrow" style="color:var(--mint-bright)"><span class="dot m"></span> Emergency Stop &amp; Resume</span>
+            <span class="sample-tag dark">Sample data</span>
+          </div>
+          <h3>Halts a run instantly; resume from exactly where it stopped</h3>
+        </div>
+        <div class="keycap-row">
+          <span class="kbd-group">Windows: <kbd class="kbd-cap">Ctrl</kbd>+<kbd class="kbd-cap">Alt</kbd>+<kbd class="kbd-cap">Esc</kbd></span>
+          <span class="kbd-group">macOS: <kbd class="kbd-cap">Cmd</kbd>+<kbd class="kbd-cap">Shift</kbd>+<kbd class="kbd-cap">Esc</kbd></span>
+        </div>
+        <div class="run-status-box">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px" class="mono">
+            <span id="stop-state-label">Applying 8 of 20…</span>
+            <span id="stop-state-pct">40%</span>
+          </div>
+          <div class="run-bar-track"><div class="run-bar-fill" id="stop-bar-fill"></div></div>
+          <div id="stop-state-sub" style="font-size:12px;color:#9AB0AC">Try clicking Stop below or pressing the shortcut on your keyboard.</div>
+        </div>
+        <div class="gate-actions">
+          <button type="button" class="btn btn-red btn-sm" id="stop-now-btn">Stop · Ctrl+Alt+Esc</button>
+          <button type="button" class="btn btn-ghost-hero btn-sm" id="stop-resume-btn" hidden>Continue (12 left)</button>
+          <button type="button" class="btn btn-ghost-hero btn-xs" id="stop-retry-btn" hidden>Retry 1 Failed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Allowed / Blocked Matrix -->
+    <div class="rules-card" id="safety-matrix">
+      <div class="rules-card-head">
+        <h3>What is off-limits — hard safety rules</h3>
+        <span class="chip">Enforced before any write</span>
+      </div>
+      <div class="rules-table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr><th>Prescription Condition</th><th>Status</th><th>What druggai does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DAW 0</strong>, unfilled, non-controlled, same GPI &amp; pkg size</td><td><span class="st g"><span class="dot g"></span> Eligible</span></td><td>Calculates net gain; awaits pharmacist "Approve &amp; Swap".</td></tr>
+            <tr><td><strong>DAW 1–9</strong> (prescriber / patient requested brand/NDC)</td><td><span class="st r"><span class="dot r"></span> Blocked</span></td><td>Swap disabled ("Blocked · DAW 1"). Never written.</td></tr>
+            <tr><td><strong>Controlled substances</strong></td><td><span class="st r"><span class="dot r"></span> Blocked</span></td><td>Swap disabled ("Blocked · Controlled"). Never written.</td></tr>
+            <tr><td><strong>Already-filled</strong> prescriptions</td><td><span class="st r"><span class="dot r"></span> Blocked</span></td><td>Protected from accidental post-fill edits.</td></tr>
+            <tr><td><strong>Blank DAW</strong> or unknown fill status</td><td><span class="st a"><span class="dot a"></span> Verify</span></td><td>Requires explicit pharmacist confirmation before eligibility.</td></tr>
+            <tr><td><strong>Pending API / wholesaler lookup</strong></td><td><span class="st a"><span class="dot a"></span> Looking up…</span></td><td>Shown as pending (or "Lookup failed" with Retry); never shown as "no swap".</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sourced Market Context (B6 only, footnoted) -->
+    <div class="market-strip tn">
+      <div class="market-card">
+        <div class="num">18,988</div>
+        <p>Independent community pharmacies in 2026 (~$103B market, nearly 37% of US retail pharmacies; 81% generics). <a href="https://ncpa.org/newsroom/news-releases/2026/10/04/ncpa-releases-2026-digest-report" target="_blank" rel="noopener noreferrer">NCPA 2026 Digest [1]</a></p>
+      </div>
+      <div class="market-card">
+        <div class="num">211 / day</div>
+        <p>Average independent location volume: 65,795 prescriptions per year in 2025. <a href="https://www.cardinalhealth.com/content/dam/corp/web/documents/publication/cardinal-health-2026-NCPA-Digest.pdf" target="_blank" rel="noopener noreferrer">NCPA 2026 Digest [2]</a></p>
+      </div>
+      <div class="market-card">
+        <div class="num">18.2%</div>
+        <p>2024 gross profit as a share of sales—a 10-year low, alongside point-of-sale Part D price concessions since 1 Jan 2024. <a href="https://ncpa.org/sites/default/files/2026-01/2025-digest.pdf" target="_blank" rel="noopener noreferrer">NCPA 2025 Digest [3]</a> · <a href="https://www.cms.gov/files/document/pharmacypriceconcessionshpmsmemonovember2023final508g.pdf" target="_blank" rel="noopener noreferrer">CMS [4]</a></p>
+      </div>
+    </div>
+    <p class="pilot-note">Pilot results coming soon — we do not publish customer savings totals or accuracy percentages yet.</p>
+  </div>
+</section>
+
+<!-- ================= S22: WORKSPACE FIT (SNAP RIGHT & COMPANION HUD) ================= -->
+<section class="sec" id="workspace" data-section="S22">
+  <div class="wrap">
+    <div class="snap-grid">
+      <div class="screen-mock" aria-label="1920px desktop layout diagram showing PrimeRx on left 55% and druggai on right 45%">
+        <div class="screen-bar">
+          <span>Windows 11 Desktop · 1920 × 1080 (works at 125–150% scaling)</span>
+          <span class="chip">Snap Right · 45% (~860px)</span>
+        </div>
+        <div class="screen-split">
+          <div class="pane-pms">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--muted)">LEFT 55% · ~1060px</div>
+              <strong style="display:block;margin-top:4px;font-size:15px">PrimeRx (illustration)</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Your existing billing screen stays open and usable. No browser-tab juggling.</p>
+            </div>
+            <div class="hud-pill"><span class="dot m"></span> druggai · Applying 3 of 8… · Stop</div>
+          </div>
+          <div class="pane-druggai">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--mint-deep)">RIGHT 45% · ~860px</div>
+              <strong style="display:block;margin-top:4px;font-size:15px">druggai</strong>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:6px">NDC Swaps · Claims Queue · Worklist · Aberrant—or expand full screen anytime.</p>
+            </div>
+            <div class="mono" style="font-size:11.5px;color:var(--green)">✓ Reopened &amp; verified in PrimeRx</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">Desktop Fit</span>
+        <h2 style="font:600 clamp(26px, 3vw, 36px)/1.14 var(--sans);letter-spacing:-0.028em;margin-bottom:12px">Built for the 45% beside PrimeRx</h2>
+        <p style="color:var(--muted);font-size:15.5px;line-height:1.6">One click on <strong>Snap Right</strong> docks druggai into 45% of your monitor (~860px) while PrimeRx stays open on the left. When druggai is behind PrimeRx, the compact Companion HUD floats on top with live progress and a Stop button.</p>
+        <div class="works-list">
+          <div class="works-item"><strong>PMS</strong><span>PrimeRx (plain-text workflow)</span></div>
+          <div class="works-item"><strong>Wholesalers</strong><span>McKesson &amp; KeySource</span></div>
+          <div class="works-item"><strong>Operating Systems</strong><span>Windows 11 first · macOS too</span></div>
+          <div class="works-item"><strong>Local Workstation</strong><span>Uses access your pharmacy already has</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S20: INTERACTIVE ROI CALCULATOR (A5 Spec Compliant) ================= -->
+<section class="sec sec-tinted" id="calculator" data-section="S20">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Your Numbers, Not Ours</span>
+      <h2>Estimate what NDC margin recovery looks like at your volume</h2>
+      <p>We do not publish average savings numbers yet. Enter your own conservative assumptions—or numbers from your own dry run—to calculate a transparent estimate.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-inputs">
+        <div class="field">
+          <label for="c-rx">1. Prescriptions per day</label>
+          <input id="c-rx" type="number" min="1" step="1" value="211">
+          <span class="hint">NCPA 2026 Digest average: 65,795 Rx in 2025 ≈ 211/day (<a href="https://www.cardinalhealth.com/content/dam/corp/web/documents/publication/cardinal-health-2026-NCPA-Digest.pdf" target="_blank" rel="noopener noreferrer">source</a>).</span>
+        </div>
+
+        <div class="field">
+          <label for="c-pct">2. % of those that are DAW 0 and non-controlled</label>
+          <input id="c-pct" type="number" min="0" max="100" step="1" placeholder="your estimate">
+          <span class="hint" id="c-elig-note">Eligible Rx/day: —</span>
+        </div>
+
+        <div class="field">
+          <label for="c-swaps">3. Swaps approved per day</label>
+          <input id="c-swaps" type="number" min="0" step="1" placeholder="your estimate">
+          <div class="warn-inline" id="c-swaps-warn" role="alert">Swaps approved per day exceeds your calculated eligible Rx/day above.</div>
+        </div>
+
+        <div class="field">
+          <label for="c-gain">4. Average net gain per approved swap ($)</label>
+          <input id="c-gain" type="number" min="0" step="0.01" placeholder="e.g. from your dry run">
+          <span class="hint">From your own dry run or pilot; we don't publish a number yet.</span>
+        </div>
+
+        <div class="field">
+          <label for="c-days">5. Days open per month</label>
+          <input id="c-days" type="number" min="1" max="31" step="1" value="26">
+          <span class="hint">≈ 312 days a year, implied by NCPA's 65,795 Rx/yr ÷ 211 Rx/day; change it to yours.</span>
+        </div>
+      </div>
+
+      <div class="calc-out tn" aria-live="polite">
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px">Estimate</span>
+          <h3 style="font:600 22px/1.2 var(--sans);letter-spacing:-0.02em">Projected net gain from your inputs</h3>
+          <div class="est-grid">
+            <div class="est-box"><span>Per day</span><strong id="out-day">—</strong></div>
+            <div class="est-box"><span>Per month</span><strong id="out-month">—</strong></div>
+            <div class="est-box"><span>Per year</span><strong id="out-year">—</strong></div>
+          </div>
+        </div>
+
+        <div class="est-assump">
+          <strong>Live assumptions used:</strong>
+          <ul id="out-assumptions">
+            <li>Rx/day: 211</li>
+            <li>% DAW 0 &amp; non-controlled: not entered</li>
+            <li>Swaps approved/day: not entered</li>
+            <li>Avg net gain/swap: not entered</li>
+            <li>Days open/month: 26 (312/year)</li>
+          </ul>
+          <div class="est-disc">This is an estimate from your inputs, not a measured druggai result.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S39: FAQ ACCORDION ================= -->
+<section class="sec" id="faq" data-section="S39">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2>Clear answers before anything touches PrimeRx</h2>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary><span>Does druggai ever change an NDC in PrimeRx automatically?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>No. A pharmacist approves, skips, or picks another NDC in the review screen, then confirms in the Clinical Safety Gate. Nothing is written to PrimeRx without approval, and the chat assistant cannot approve swaps.</p>
+      </details>
+      <details>
+        <summary><span>How do I know an approved NDC change actually saved in PrimeRx?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>After opening the prescription in PrimeRx, updating the NDC, and saving, druggai reopens the prescription and checks that the new NDC was really saved—recording the verified entry in the Operations Ledger.</p>
+      </details>
+      <details>
+        <summary><span>How does wholesaler pricing work with McKesson and KeySource?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>You sign in to your wholesaler in the supplier window using access your pharmacy already has. If a session expires mid-batch, druggai pauses cleanly ("Pricing paused: sign in to McKesson in the supplier window, then press Continue Prices.") and resumes with "Continue Prices (N)".</p>
+      </details>
+      <details>
+        <summary><span>Does druggai transmit claims automatically?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>No. "Transmit Ready Claims" is optional and off by default. When enabled, coverage rejects (such as NCPDP 65) can route to the next active insurance (COB), while PA-required and refill-too-soon rejects stay held for the pharmacist.</p>
+      </details>
+      <details>
+        <summary><span>What happens if I delete a row in druggai?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>Deleting a row in druggai changes nothing in PrimeRx. The Operations Ledger keeps a local record of every read, approval, and verified apply.</p>
+      </details>
+      <details>
+        <summary><span>What if I need to stop a batch immediately?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p>Press Ctrl+Alt+Esc on Windows 11 or Cmd+Shift+Esc on macOS (or click "Stop · Ctrl+Alt+Esc") at any time. The run halts immediately, shows exact progress (for example, "8 of 20 applied, 12 left"), and lets you resume right where it stopped.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S35: MINTLIFY BOTTOM CTA + TWIN HAIRLINE CARDS ================= -->
+<section class="cta-sec" id="cta" data-section="S35">
+  <div class="wrap">
+    <div class="cta-center">
+      <h2>Make billing margin your pharmacy's advantage</h2>
+      <p>See druggai run beside PrimeRx on Windows 11 or macOS—with pharmacist approval at every step and zero blind edits.</p>
+      <div class="cta-btns">
+        <a class="btn btn-dark" href="mailto:[contact%20email]?subject=druggai%2020-min%20demo">Book a 20-min demo</a>
+        <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+        <a class="btn btn-outline" href="mailto:[contact%20email]?subject=druggai%20free%20dry%20run">Request a free dry run</a>
+      </div>
+    </div>
+
+    <div class="twin-cards">
+      <div class="twin-card">
+        <div class="twin-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+        </div>
+        <h3>Pricing on your terms</h3>
+        <p><strong>Pricing coming soon · [PRICE TBD].</strong> We are finalizing straightforward independent-pharmacy pricing while early pilots run.</p>
+        <a class="twin-link" href="mailto:[contact%20email]?subject=druggai%20pricing%20updates">Ask about pilot pricing →</a>
+      </div>
+      <div class="twin-card">
+        <div class="twin-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+        <h3>Start with a read-only dry run</h3>
+        <p>Review what druggai finds on your own billing queue in read-only mode before anything is ever written to PrimeRx.</p>
+        <!-- CONFIRM: "Free dry run on your data" offer is not yet confirmed -->
+        <a class="twin-link" href="mailto:[contact%20email]?subject=druggai%20free%20dry%20run">Schedule a free dry run →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= S46: MINTLIFY MULTI-COLUMN FOOTER ================= -->
+<footer class="footer" data-section="S46">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand-col">
+        <a class="foot-brand" href="#hero">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="#0D9373"/>
+            <path d="M7.5 12.2L10.8 15.5L16.8 8.8" stroke="#18E299" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>druggai</span>
+        </a>
+        <div>
+          <span class="foot-status"><span class="dot m"></span> Desktop app · Windows 11 &amp; macOS</span>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#hero-app">Review screen</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#sandbox">Sample queue sandbox</a></li>
+          <li><a href="#workspace">Snap Right (45%)</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Capabilities</h4>
+        <ul>
+          <li><a href="#workflow">NDC Swaps (Same GPI)</a></li>
+          <li><a href="#hero-app">Claims Queue (NCPDP)</a></li>
+          <li><a href="#hero-app">Aberrant (Audit Risk)</a></li>
+          <li><a href="#calculator">ROI Estimator</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Safety &amp; Control</h4>
+        <ul>
+          <li><a href="#safety">Clinical Safety Gate</a></li>
+          <li><a href="#safety-matrix">Off-limits rules</a></li>
+          <li><a href="#safety">Emergency Stop</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li class="plain">[contact email]</li>
+          <li class="plain">[company address]</li>
+          <li class="plain">[Privacy policy]</li>
+          <li class="plain">[Terms]</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="foot-bottom-row">
+        <span>© 2026 [Company legal name]</span>
+        <span>All figures in product mocks on this page are sample data.</span>
+      </div>
+      <!-- CONFIRM: trademark line, usage permission not confirmed -->
+      <div>PrimeRx, McKesson and KeySource are trademarks of their respective owners. druggai is not affiliated with or endorsed by them.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Sticky Mintlify-style translucent nav on scroll */
+  const navWrap = document.getElementById('top-nav');
+  function syncNav(){
+    if(window.scrollY > 36) navWrap.classList.add('scrolled');
+    else navWrap.classList.remove('scrolled');
+  }
+  syncNav();
+  window.addEventListener('scroll', syncNav, {passive:true});
+
+  /* Mobile menu toggle */
+  const menuBtn = document.getElementById('menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  menuBtn.addEventListener('click', function(){
+    const open = drawer.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      drawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* 2. Hero App Window: Light/Dark preview toggle */
+  const appShell = document.getElementById('app-shell');
+  const themeBtn = document.getElementById('preview-theme-btn');
+  themeBtn.addEventListener('click', function(){
+    const isDark = appShell.classList.toggle('theme-dark');
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+    themeBtn.textContent = isDark ? 'Light preview' : 'Dark preview';
+  });
+
+  /* Hero App Window: Sidebar tabs */
+  const tabBtns = document.querySelectorAll('[data-app-tab]');
+  const tabPanels = document.querySelectorAll('[data-app-panel]');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const target = btn.getAttribute('data-app-tab');
+      tabBtns.forEach(function(b){ b.setAttribute('aria-selected', String(b === btn)); });
+      tabPanels.forEach(function(p){ p.hidden = p.getAttribute('data-app-panel') !== target; });
+    });
+  });
+
+  /* Hero App Window: Search filter on mini list */
+  const searchInput = document.getElementById('app-search-input');
+  const miniRows = document.querySelectorAll('#hero-mini-list .mini-row');
+  searchInput.addEventListener('input', function(){
+    const q = searchInput.value.trim().toLowerCase();
+    miniRows.forEach(function(r){
+      const hay = (r.getAttribute('data-search') || '').toLowerCase();
+      r.hidden = Boolean(q) && !hay.includes(q);
+    });
+  });
+
+  /* Hero App Window: Toolbar feedback */
+  const summaryBar = document.getElementById('hero-summary-bar');
+  const defaultSummaryHTML = summaryBar.innerHTML;
+  document.querySelectorAll('[data-toast]').forEach(function(b){
+    b.addEventListener('click', function(){
+      summaryBar.innerHTML = '<span><strong>Run status (sample):</strong> ' + b.getAttribute('data-toast') + '</span>';
+      setTimeout(function(){ summaryBar.innerHTML = defaultSummaryHTML; }, 4000);
+    });
+  });
+  document.getElementById('hero-sync-btn').addEventListener('click', function(){
+    summaryBar.innerHTML = '<span><strong>Sync PrimeRx Claims (sample):</strong> Reading Rx 12 of 40… · 48 Rx read · nothing written to PrimeRx</span>';
+    setTimeout(function(){ summaryBar.innerHTML = defaultSummaryHTML; }, 4000);
+  });
+
+  /* Hero App Window: Approve & Swap live verification sequence */
+  const heroApproveBtn = document.getElementById('hero-approve-btn');
+  const heroResetBtn = document.getElementById('hero-reset-btn');
+  const heroStatus = document.getElementById('hero-card-status');
+  const heroVerifyLog = document.getElementById('hero-verify-log');
+
+  heroApproveBtn.addEventListener('click', function(){
+    heroApproveBtn.disabled = true;
+    const finish = function(){
+      heroStatus.innerHTML = '<span class="dot g"></span> Applied ✓ verified';
+      heroVerifyLog.textContent = '10:45:03 · Applied · Rx 610482 · 10001-0412-90 → 10002-0412-90 · verified after reopen ✓ (sample data)';
+      heroResetBtn.hidden = false;
+    };
+    if(reducedMotion){ finish(); return; }
+    heroStatus.innerHTML = '<span class="dot a"></span> Applying…';
+    heroVerifyLog.textContent = 'Opening Rx 610482 in PrimeRx → writing NDC 10002-0412-90 → saving…';
+    setTimeout(function(){
+      heroVerifyLog.textContent = 'Reopening Rx 610482 in PrimeRx → confirming saved NDC matches 10002-0412-90…';
+    }, 650);
+    setTimeout(finish, 1300);
+  });
+
+  heroResetBtn.addEventListener('click', function(){
+    heroApproveBtn.disabled = false;
+    heroResetBtn.hidden = true;
+    heroStatus.innerHTML = '<span class="dot g"></span> Go with the swap';
+    heroVerifyLog.textContent = '';
+  });
+
+  /* 3. S08 Bento: Verdict Switcher */
+  const verdicts = {
+    swap: '<div style="font:600 13.5px var(--sans);margin-bottom:8px">Rx 610482 · Atorvastatin 40 mg ×90 · <span style="color:var(--green)">Nets $5.67 more.</span></div>'
+      + '<div class="compare-mini">'
+      + '<div class="cm-col"><div class="lbl">Current NDC</div><div class="ndc">10001-0412-90</div><div class="math">$19.85 − $7.04 (KeySource)</div><div class="tot">+$12.81</div></div>'
+      + '<div class="cm-col best"><div class="lbl">Suggested NDC</div><div class="ndc">10002-0412-90</div><div class="math">$24.10 − $5.62 (McKesson)</div><div class="tot">+$18.48</div></div>'
+      + '</div>',
+    stay: '<div style="font:600 13.5px var(--sans);margin-bottom:8px">Rx 610487 · Metformin ER 500 mg ×180 · <span style="color:var(--muted)">Stay with current</span></div>'
+      + '<div class="compare-mini">'
+      + '<div class="cm-col best"><div class="lbl">Current NDC (Best)</div><div class="ndc">10003-0217-18</div><div class="math">$12.80 − $4.95</div><div class="tot">+$7.85</div></div>'
+      + '<div class="cm-col"><div class="lbl">Best Alternative</div><div class="ndc">10008-0217-18</div><div class="math">$11.40 − $5.30</div><div class="tot">+$6.10</div></div>'
+      + '</div>',
+    same: '<div style="font:600 13.5px var(--sans);margin-bottom:8px">Rx 610495 · Sertraline 50 mg ×30 · <span style="color:var(--muted)">Same net either way</span></div>'
+      + '<div class="compare-mini">'
+      + '<div class="cm-col"><div class="lbl">Current NDC</div><div class="ndc">10009-0150-30</div><div class="math">$6.20 − $2.10</div><div class="tot">+$4.10</div></div>'
+      + '<div class="cm-col"><div class="lbl">Alternative NDC</div><div class="ndc">10010-0150-30</div><div class="math">$6.20 − $2.10</div><div class="tot">+$4.10</div></div>'
+      + '</div>'
+  };
+  const vTabs = document.querySelectorAll('[data-verdict]');
+  const vOut = document.getElementById('verdict-output');
+  vTabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      vTabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === t)); });
+      vOut.innerHTML = verdicts[t.getAttribute('data-verdict')];
+    });
+  });
+
+  /* S08 Bento: Workflow 4-step pipeline */
+  const pipeDetails = [
+    '10:38:02 · Reading Rx 12 of 40… Batch runs while you help patients; nothing writes to PrimeRx during sync.',
+    '10:41:12 · Pricing paused: sign in to McKesson in the supplier window, then press Continue Prices. → Continue Prices (6).',
+    '10:44:57 · Approved by pharmacist · Rx 610482. Clinical Safety Gate requires explicit Approve before write.',
+    '10:45:03 · Applied · Rx 610482 · 10001-0412-90 → 10002-0412-90 · verified after reopen ✓'
+  ];
+  const pipeBtns = document.querySelectorAll('[data-pipe]');
+  const pipeOut = document.getElementById('pipe-detail');
+  pipeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      pipeBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      pipeOut.textContent = pipeDetails[Number(b.getAttribute('data-pipe'))];
+    });
+  });
+
+  /* 4. S23 Interactive Sample Queue Sandbox */
+  const initialRows = [
+    {rx:'610482', drug:'Atorvastatin 40 mg ×90', patient:'Jane Doe (sample)', daw:'0', state:'swap', label:'Go with the swap · Nets $5.67 more', gain:5.67, status:'ready'},
+    {rx:'610491', drug:'Amlodipine 10 mg ×30', patient:'Ana Lee (sample)', daw:'0', state:'swap', label:'Go with the swap · Nets $2.24 more', gain:2.24, status:'ready'},
+    {rx:'610487', drug:'Metformin ER 500 mg ×180', patient:'John Roe (sample)', daw:'0', state:'stay', label:'Stay with current (+$7.85 vs +$6.10)', gain:0, status:'stay'},
+    {rx:'610495', drug:'Sertraline 50 mg ×30', patient:'Sam Diaz (sample)', daw:'0', state:'same', label:'Same net either way (+$4.10)', gain:0, status:'stay'},
+    {rx:'610502', drug:'Lisinopril 20 mg ×90', patient:'Mo Khan (sample)', daw:'0', state:'pending', label:'Looking up…', gain:0, status:'pending'},
+    {rx:'610507', drug:'Omeprazole 20 mg ×30', patient:'Ivy Park (sample)', daw:'0', state:'failed', label:'Lookup failed', gain:0, status:'failed'},
+    {rx:'610509', drug:'Hydrochlorothiazide 25 mg ×90', patient:'Lou Fox (sample)', daw:'blank', state:'verify', label:'Verify: confirm DAW 0 first', gain:0, status:'verify'},
+    {rx:'610511', drug:'Losartan 50 mg ×90', patient:'Kim Ito (sample)', daw:'1', state:'blocked', label:'Blocked · DAW 1', gain:0, status:'blocked'},
+    {rx:'610514', drug:'(controlled substance, sample)', patient:'Ray Cole (sample)', daw:'0', state:'blocked', label:'Blocked · Controlled', gain:0, status:'blocked'}
+  ];
+  let sbRows = initialRows.map(function(r){ return Object.assign({}, r); });
+  let stepIdx = -1;
+
+  const sbTbody = document.getElementById('sb-tbody');
+  const sbApprovedCnt = document.getElementById('sb-approved-cnt');
+  const sbGainTotal = document.getElementById('sb-gain-total');
+  const sbApplyBtn = document.getElementById('sb-apply-btn');
+
+  function renderSandbox(){
+    let approvedCount = 0;
+    let approvedGain = 0;
+    sbTbody.innerHTML = '';
+
+    sbRows.forEach(function(row, idx){
+      if(row.status === 'approved'){ approvedCount++; approvedGain += row.gain; }
+      const tr = document.createElement('tr');
+      if(idx === stepIdx) tr.className = 'focused-row';
+
+      let badgeHtml = '';
+      if(row.status === 'applied') badgeHtml = '<span class="st g"><span class="dot g"></span> Applied ✓ verified</span>';
+      else if(row.status === 'approved') badgeHtml = '<span class="st g"><span class="dot g"></span> Approved (+$' + row.gain.toFixed(2) + ')</span>';
+      else if(row.status === 'skipped') badgeHtml = '<span class="st gy"><span class="dot gy"></span> Skipped</span>';
+      else if(row.state === 'swap') badgeHtml = '<span class="st g"><span class="dot g"></span> ' + row.label + '</span>';
+      else if(row.state === 'pending' || row.state === 'verify') badgeHtml = '<span class="st a"><span class="dot a"></span> ' + row.label + '</span>';
+      else if(row.state === 'failed' || row.state === 'blocked') badgeHtml = '<span class="st r"><span class="dot r"></span> ' + row.label + '</span>';
+      else badgeHtml = '<span class="st gy"><span class="dot gy"></span> ' + row.label + '</span>';
+
+      let actHtml = '';
+      if(row.status === 'ready'){
+        actHtml = '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+          + '<button type="button" class="btn btn-mint btn-xs" data-act="approve" data-i="' + idx + '">Approve &amp; Swap</button>'
+          + '<button type="button" class="btn btn-outline btn-xs" data-act="skip" data-i="' + idx + '">Skip</button>'
+          + '</div>';
+      } else if(row.status === 'approved'){
+        actHtml = '<button type="button" class="btn btn-outline btn-xs" data-act="undo" data-i="' + idx + '">Undo</button>';
+      } else if(row.status === 'skipped'){
+        actHtml = '<button type="button" class="btn btn-outline btn-xs" data-act="undo" data-i="' + idx + '">Restore</button>';
+      } else if(row.status === 'failed'){
+        actHtml = '<button type="button" class="btn btn-outline btn-xs" data-act="retry" data-i="' + idx + '">Retry</button>';
+      } else if(row.status === 'verify'){
+        actHtml = '<button type="button" class="btn btn-outline btn-xs" data-act="confirm-daw" data-i="' + idx + '">Confirm DAW 0</button>';
+      } else if(row.status === 'applied'){
+        actHtml = '<span class="mono" style="font-size:11.5px;color:var(--green)">Verified ✓</span>';
+      } else if(row.status === 'pending'){
+        actHtml = '<span class="mono" style="font-size:11px;color:var(--amber)">Waiting…</span>';
+      } else {
+        actHtml = '<span class="mono" style="font-size:11px;color:var(--muted)">Cannot approve</span>';
+      }
+
+      tr.innerHTML = '<td class="rx-col">' + row.rx + '</td>'
+        + '<td><strong>' + row.drug + '</strong><span class="sub">' + row.patient + '</span></td>'
+        + '<td class="mono">' + row.daw + '</td>'
+        + '<td>' + badgeHtml + '</td>'
+        + '<td>' + actHtml + '</td>';
+      sbTbody.appendChild(tr);
+    });
+
+    sbApprovedCnt.textContent = String(approvedCount);
+    sbGainTotal.textContent = '+$' + approvedGain.toFixed(2);
+    sbApplyBtn.textContent = 'Apply Approved Swaps (' + approvedCount + ')';
+    sbApplyBtn.disabled = approvedCount === 0;
+  }
+
+  sbTbody.addEventListener('click', function(e){
+    const btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    const i = Number(btn.getAttribute('data-i'));
+    const act = btn.getAttribute('data-act');
+    if(act === 'approve') sbRows[i].status = 'approved';
+    else if(act === 'skip') sbRows[i].status = 'skipped';
+    else if(act === 'undo') sbRows[i].status = 'ready';
+    else if(act === 'retry'){
+      sbRows[i].state = 'pending';
+      sbRows[i].status = 'pending';
+      sbRows[i].label = 'Looking up…';
+    } else if(act === 'confirm-daw'){
+      sbRows[i].daw = '0 (verified)';
+      sbRows[i].state = 'stay';
+      sbRows[i].status = 'stay';
+      sbRows[i].label = 'DAW 0 confirmed · pricing queued';
+    }
+    renderSandbox();
+  });
+
+  document.getElementById('sb-load-btn').addEventListener('click', function(){
+    sbRows = initialRows.map(function(r){ return Object.assign({}, r); });
+    stepIdx = -1;
+    renderSandbox();
+  });
+
+  document.getElementById('sb-step-btn').addEventListener('click', function(){
+    stepIdx = (stepIdx + 1) % sbRows.length;
+    renderSandbox();
+  });
+
+  sbApplyBtn.addEventListener('click', function(){
+    sbRows.forEach(function(r){
+      if(r.status === 'approved') r.status = 'applied';
+    });
+    renderSandbox();
+  });
+
+  renderSandbox();
+
+  /* Assistant prompt buttons */
+  const asstAnswers = {
+    '610482': {
+      q: 'Why swap 610482?',
+      a: '10002-0412-90 nets $18.48 vs $12.81 for the current NDC: payer pays $24.10, cheapest cost $5.62 at McKesson. Approving is yours to do in the review screen; I can\'t approve.'
+    },
+    '610502': {
+      q: 'Why is 610502 pending?',
+      a: 'Rx 610502 (Lisinopril 20 mg ×90) is still "Looking up…" in the pricing API / wholesaler lookup. druggai never labels a pending lookup as "no swap".'
+    },
+    '610511': {
+      q: 'Why is 610511 blocked?',
+      a: 'Rx 610511 (Losartan 50 mg ×90) has DAW 1. DAW 1–9, already-filled, and controlled prescriptions are hard-blocked and cannot be swapped.'
+    },
+    'approve': {
+      q: 'Approve all for me',
+      a: 'I cannot approve or write changes to PrimeRx. Only a pharmacist can click "Approve & Swap" and confirm inside the Clinical Safety Gate.'
+    }
+  };
+  const asstFeed = document.getElementById('asst-feed');
+  document.querySelectorAll('[data-ask]').forEach(function(b){
+    b.addEventListener('click', function(){
+      const item = asstAnswers[b.getAttribute('data-ask')];
+      asstFeed.innerHTML = '<div class="asst-msg u">' + item.q + '</div><div class="asst-msg a">' + item.a + '</div>';
+    });
+  });
+
+  /* 5. S16 Clinical Safety Gate & Emergency Stop Simulator */
+  const gateResult = document.getElementById('gate-result');
+  document.getElementById('gate-abort-btn').addEventListener('click', function(){
+    gateResult.style.color = '#FCA5A5';
+    gateResult.textContent = 'Aborted. Nothing was written to PrimeRx for Rx 610482.';
+  });
+  document.getElementById('gate-approve-btn').addEventListener('click', function(){
+    gateResult.style.color = '#86EFAC';
+    gateResult.textContent = 'Approved (sample): Rx 610482 written → saved → reopened in PrimeRx → verified ✓';
+  });
+
+  const stopLabel = document.getElementById('stop-state-label');
+  const stopPct = document.getElementById('stop-state-pct');
+  const stopBar = document.getElementById('stop-bar-fill');
+  const stopSub = document.getElementById('stop-state-sub');
+  const stopNowBtn = document.getElementById('stop-now-btn');
+  const stopResumeBtn = document.getElementById('stop-resume-btn');
+  const stopRetryBtn = document.getElementById('stop-retry-btn');
+
+  function triggerStop(){
+    stopLabel.textContent = 'Stopped: 8 of 20 applied, 12 left';
+    stopPct.textContent = 'Halted';
+    stopBar.style.width = '40%';
+    stopBar.classList.add('stopped');
+    stopSub.textContent = 'Run halted immediately. Press Continue to resume from Rx #9 with zero lost state.';
+    stopResumeBtn.hidden = false;
+    stopRetryBtn.hidden = false;
+  }
+  stopNowBtn.addEventListener('click', triggerStop);
+  stopResumeBtn.addEventListener('click', function(){
+    stopBar.classList.remove('stopped');
+    stopBar.style.width = '100%';
+    stopLabel.textContent = 'Finished: 19 applied · 1 failed · 0 skipped';
+    stopPct.textContent = '100%';
+    stopSub.textContent = 'Resumed cleanly from Rx #9. Use Retry 1 Failed to re-run only the failed item.';
+    stopResumeBtn.hidden = true;
+    stopRetryBtn.hidden = false;
+  });
+  stopRetryBtn.addEventListener('click', function(){
+    stopBar.classList.remove('stopped');
+    stopBar.style.width = '40%';
+    stopLabel.textContent = 'Applying 8 of 20…';
+    stopPct.textContent = '40%';
+    stopSub.textContent = 'Reset to active sample run. Click Stop or press Ctrl+Alt+Esc / Cmd+Shift+Esc anytime.';
+    stopResumeBtn.hidden = true;
+    stopRetryBtn.hidden = true;
+  });
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && ((e.ctrlKey && e.altKey) || (e.metaKey && e.shiftKey))){
+      triggerStop();
+    }
+  });
+
+  /* 6. S20 ROI Calculator (A5 Spec Compliant) */
+  const cRx = document.getElementById('c-rx');
+  const cPct = document.getElementById('c-pct');
+  const cSwaps = document.getElementById('c-swaps');
+  const cGain = document.getElementById('c-gain');
+  const cDays = document.getElementById('c-days');
+  const cEligNote = document.getElementById('c-elig-note');
+  const cWarn = document.getElementById('c-swaps-warn');
+  const outDay = document.getElementById('out-day');
+  const outMonth = document.getElementById('out-month');
+  const outYear = document.getElementById('out-year');
+  const outAssump = document.getElementById('out-assumptions');
+
+  function fmtMoney(n){
+    return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function updateCalc(){
+    const rx = parseFloat(cRx.value);
+    const pct = cPct.value === '' ? null : parseFloat(cPct.value);
+    const swaps = cSwaps.value === '' ? null : parseFloat(cSwaps.value);
+    const gain = cGain.value === '' ? null : parseFloat(cGain.value);
+    const days = parseFloat(cDays.value) || 26;
+
+    let elig = null;
+    if(!isNaN(rx) && pct !== null && !isNaN(pct)){
+      elig = (rx * Math.max(0, Math.min(100, pct))) / 100;
+      cEligNote.textContent = 'Eligible Rx/day: ' + elig.toFixed(1);
+    } else {
+      cEligNote.textContent = 'Eligible Rx/day: —';
+    }
+
+    if(elig !== null && swaps !== null && !isNaN(swaps) && swaps > elig){
+      cWarn.classList.add('show');
+    } else {
+      cWarn.classList.remove('show');
+    }
+
+    if(swaps !== null && !isNaN(swaps) && gain !== null && !isNaN(gain) && swaps >= 0 && gain >= 0){
+      const d = swaps * gain;
+      const m = d * days;
+      const y = m * 12;
+      outDay.textContent = fmtMoney(d);
+      outMonth.textContent = fmtMoney(m);
+      outYear.textContent = fmtMoney(y);
+    } else {
+      outDay.textContent = '—';
+      outMonth.textContent = '—';
+      outYear.textContent = '—';
+    }
+
+    outAssump.innerHTML = ''
+      + '<li>Rx/day: ' + (!isNaN(rx) ? rx : 'not entered') + '</li>'
+      + '<li>% DAW 0 &amp; non-controlled: ' + (pct !== null && !isNaN(pct) ? pct + '% (' + elig.toFixed(1) + ' eligible Rx/day)' : 'not entered') + '</li>'
+      + '<li>Swaps approved/day: ' + (swaps !== null && !isNaN(swaps) ? swaps : 'not entered') + '</li>'
+      + '<li>Avg net gain/swap: ' + (gain !== null && !isNaN(gain) ? fmtMoney(gain) : 'not entered') + '</li>'
+      + '<li>Days open/month: ' + days + ' (' + (days * 12) + ' days/year)</li>';
+  }
+  [cRx, cPct, cSwaps, cGain, cDays].forEach(function(el){
+    el.addEventListener('input', updateCalc);
+  });
+  updateCalc();
+})();
+</script>
+<script src="versions.js" defer></script>
+</body>
+</html>

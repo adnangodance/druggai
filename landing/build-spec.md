@@ -1,5 +1,31 @@
 # druggai landing versions: build spec
 
+## Competitor-positioned batch v61–v70
+
+Each page takes on one competitor's approach and mixes two of the user's reference sites (neon.com, mintlify.com, bem.ai, zed.dev, pinecone.io, clutch.security, spectrum.life, mistral.ai).
+
+**Naming and claims**
+- Per §1.8 and S18 of the brief, no competitor is named in visible text, titles, meta, ARIA or the Versions menu. The competitor is named only in head comments, and every comparison block sits under a `CONFIRM: comparative claim` comment.
+- Comparisons only restate the brief's §3.2 research, dated December 2026, and credit the other approach where it is stronger.
+- v64 treats audit prep as a category, because the brief names BatchRx as druggai's pricing-API supplier.
+
+**Pages**
+
+| Page | Takes on | Design mix | Hero |
+|---|---|---|---|
+| v61 Net vs Purchase Price | PrimeRx MARKET | Neon×bem | H03 |
+| v62 Buy Well, Bill Better | Pharmacy Marketplace | Pinecone×Mintlify | H01 |
+| v63 Catch It Today | RxDelta | Clutch×Neon | H10 |
+| v64 Audit Headroom | audit prep | Mistral×bem | H12 |
+| v65 Report to Decision | Pharmacy Audit Pro | Spectrum×Pinecone | H08 |
+| v66 Side-by-Side to Verdict | SureCost | Zed×Clutch | H14 |
+| v67 Keep PrimeRx | PioneerRx | Mintlify×Spectrum | H06 |
+| v68 Close the Loop | PharmaFlow | bem×Clutch | H05 |
+| v69 Watch, Stop, Check | Bicentra | Mistral×Zed, light | H04 |
+| v70 Margin, You Decide | TJM Labs | Spectrum×Neon | H07 |
+
+Lineups, palettes and borrowed elements are in lineups.md.
+
 ## Reference exploration v59 · Glean Frame
 
 Standalone file `v59.html` follows glean.com closely: navy dotted announcement bar, white nav with black pill CTA, mono eyebrow over a large centred headline, a wide glass-art panel (inline SVG ribbons and grain) holding a Pharmacy Assistant box with sample questions, a hairline-framed page with a "works with" strip, a two-column statement with a hatched stat card and four ruled features, a beige/streak split with numbered cards, a dotted-grid statement, a mono six-figure grid of B6 sourced numbers with footnotes, a tabbed review screen (NDC Swaps / Claims Queue / Worklist / Aberrant) beside glass-art mocks, a role accordion, a beige bento of the four steps, a dark dotted safety band and Glean's CTA strip and ruled footer. Palette white, ink #111111, blue #343CED, beige #F8F4F1, dark #141210; Geist / Geist Mono. Glean's customer logos, testimonials, customer-story stats, certification badges and awards are replaced by honest equivalents: a plain-text "works with" strip, role facts about the product, and sourced industry figures.
